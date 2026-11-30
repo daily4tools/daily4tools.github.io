@@ -390,25 +390,32 @@ Apr, 24000</textarea>
       <h2>Feedback & User Comments</h2>
       <p style="font-size:13px; color:#64748b; margin-top:0;">Aapka message seedha admin tak pahunchega (100% Private):</p>
       
-      <div class="row">
-        <div style="flex:2;">
-          <label>Your Name</label>
-          <input type="text" id="fbName" placeholder="Apna Naam likhein">
-        </div>
-        <div>
-          <label>Rating</label>
-          <select id="fbRating">
-            <option value="5 Stars">⭐⭐⭐⭐⭐ (5/5)</option>
-            <option value="4 Stars">⭐⭐⭐⭐ (4/5)</option>
-            <option value="3 Stars">⭐⭐⭐ (3/5)</option>
-          </select>
-        </div>
-      </div>
+      <form id="fbForm" action="https://formsubmit.co/Singhrobin2494@gmail.com" method="POST" target="hidden_iframe" onsubmit="saveLocalComment()">
+        <input type="hidden" name="_subject" value="New RobiDesk AI Feedback">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
 
-      <label>Your Comment / Suggestion</label>
-      <textarea id="fbText" rows="3" placeholder="Apna feedback ya naye tool ka idea yahan likhein..."></textarea>
-      
-      <button id="fbSendBtn" class="btn btn-primary" onclick="postAndEmailComment()">Post Comment & Send</button>
+        <div class="row">
+          <div style="flex:2;">
+            <label>Your Name</label>
+            <input type="text" id="fbName" name="Name" placeholder="Apna Naam likhein" required>
+          </div>
+          <div>
+            <label>Rating</label>
+            <select id="fbRating" name="Rating">
+              <option value="5 Stars">⭐⭐⭐⭐⭐ (5/5)</option>
+              <option value="4 Stars">⭐⭐⭐⭐ (4/5)</option>
+              <option value="3 Stars">⭐⭐⭐ (3/5)</option>
+            </select>
+          </div>
+        </div>
+
+        <label>Your Comment / Suggestion</label>
+        <textarea id="fbText" name="Message" rows="3" placeholder="Apna feedback ya naye tool ka idea yahan likhein..." required></textarea>
+        
+        <button type="submit" class="btn btn-primary">Post Comment & Send</button>
+      </form>
+      <iframe name="hidden_iframe" style="display:none;"></iframe>
       <p id="fbStatus" style="font-size:12px; color:green; margin-top:8px;"></p>
 
       <h3 style="font-size:15px; margin:18px 0 8px;">Recent Comments</h3>
@@ -423,8 +430,6 @@ Apr, 24000</textarea>
   </div>
 
   <script>
-    const FORMSUBMIT_ENDPOINT = "https://formsubmit.co/ajax/Singhrobin2494@gmail.com";
-
     let items = [];
 
     function switchTab(n, btn) {
@@ -591,42 +596,17 @@ Apr, 24000</textarea>
       document.getElementById('printSlipBtn').classList.remove('hidden');
     }
 
-    async function postAndEmailComment() {
+    function saveLocalComment() {
       const name = document.getElementById('fbName').value.trim() || 'Anonymous User';
       const rating = document.getElementById('fbRating').value;
       const text = document.getElementById('fbText').value.trim();
-      if (!text) return alert('Pehle apna comment likhein');
-
-      const btn = document.getElementById('fbSendBtn');
-      const status = document.getElementById('fbStatus');
-      btn.disabled = true;
-      btn.innerText = 'Sending...';
-
+      if (!text) return;
       const comments = JSON.parse(localStorage.getItem('office_comments') || '[]');
       comments.unshift({ name, rating, text, date: new Date().toLocaleDateString() });
       localStorage.setItem('office_comments', JSON.stringify(comments));
       renderComments();
-
-      try {
-        await fetch(FORMSUBMIT_ENDPOINT, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({
-            _subject: 'New RobiDesk AI Feedback from ' + name,
-            _captcha: 'false',
-            Name: name,
-            Rating: rating,
-            Message: text
-          })
-        });
-        status.innerText = 'Shukriya! Aapka comment post ho gaya aur admin ko bhej diya gaya hai.';
-      } catch (err) {
-        status.innerText = 'Comment post ho gaya hai!';
-      }
-
-      document.getElementById('fbText').value = '';
-      btn.disabled = false;
-      btn.innerText = 'Post Comment & Send';
+      document.getElementById('fbStatus').innerText = 'Shukriya! Aapka comment post ho gaya aur admin ko bhej diya gaya hai.';
+      setTimeout(() => { document.getElementById('fbText').value = ''; }, 300);
     }
 
     function renderComments() {
