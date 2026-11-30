@@ -1,1 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RobiDesk AI - Smart Office & Business Tools</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #16a34a;
+    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 40px; }
+    
+    .navbar {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: white;
+      padding: 18px 14px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .navbar h1 { margin: 0; font-size: 22px; letter-spacing: 0.3px; }
+    .navbar p { margin: 4px 0 0; font-size: 12px; color: #cbd5e1; }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      margin-top: 8px;
+    }
 
+    .container { max-width: 720px; margin: 0 auto; padding: 12px; }
+
+    .ad-slot {
+      background: #e2e8f0;
+      border: 1px dashed #94a3b8;
+      border-radius: 8px;
+      padding: 10px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin: 10px 0;
+    }
+
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--card);
+      padding: 6px;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      border: none;
+      background: #f8fafc;
+      padding: 10px 4px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 2px 6px rgba(37,99,235,0.3);
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+      margin-bottom: 14px;
+    }
+    .card h2 { margin: 0 0 10px; font-size: 18px; color: #1e293b; }
+    .hidden { display: none; }
+
+    label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-top: 10px; }
+    input, textarea, select {
+      width: 100%;
+      padding: 10px 12px;
+      margin-top: 4px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+    }
+    input:focus, textarea:focus { border-color: var(--primary); }
+
+    .row { display: flex; gap: 8px; }
+    .row > div { flex: 1; }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 12px;
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
+    }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-success { background: var(--success); color: white; }
+    .btn-outline { background: #f8fafc; border: 1px solid var(--border); color: var(--text); }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
+    th, td { border-bottom: 1px solid var(--border); padding: 8px 4px; text-align: left; }
+    th { color: var(--muted); font-size: 12px; }
+    .total-box {
+      background: #f8fafc;
+      padding: 12px;
+      border-radius: 8px;
+      margin-top: 12px;
+      text-align: right;
+      font-size: 15px;
+    }
+
+    .bar-row { margin: 10px 0; }
+    .bar-label { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px; }
+    .bar-track { background: #e2e8f0; height: 14px; border-radius: 8px; overflow: hidden; }
+    .bar-fill { background: linear-gradient(90deg, #2563eb, #3b82f6); height: 100%; border-radius: 8px; }
+
+    .result-box {
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      padding: 12px;
+      border-radius: 6px;
+      margin-top: 12px;
+      font-size: 14px;
+      white-space: pre-line;
+    }
+
+    #qrcodeBox {
+      display: flex;
+      justify-content: center;
+      padding: 18px;
+      background: #f8fafc;
+      border-radius: 12px;
+      margin-top: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .comment-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+    .comment-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      color: #1e293b;
+    }
+    .comment-text { font-size: 13px; color: #334155; margin-top: 6px; line-height: 1.4; }
+
+    .footer-privacy {
+      background: white;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-top: 12px;
+      border: 1px solid var(--border);
+    }
+
+    @media print {
+      .navbar, .ad-slot, .nav-tabs, .no-print, .footer-privacy { display: none !important; }
+      body { background: white; }
+      .card { box-shadow: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="navbar">
+    <h1>RobiDesk AI</h1>
+    <p>Smart Office & Business Utility Suite</p>
+    <div class="badge">100% Free • No Login • Data Stays on Your Phone</div>
+  </div>
+
+  <div class="container">
+    <div class="ad-slot">Advertisement Space (Top Banner)</div>
+
+    <div class="nav-tabs">
+      <button class="tab-btn active" onclick="switchTab(1, this)">GST Bill</button>
+      <button class="tab-btn" onclick="switchTab(2, this)">Data Chart</button>
+      <button class="tab-btn" onclick="switchTab(3, this)">Office AI</button>
+      <button class="tab-btn" onclick="switchTab(4, this)">QR Maker</button>
+      <button class="tab-btn" onclick="switchTab(5, this)">Salary Slip</button>
+      <button class="tab-btn" onclick="switchTab(6, this)">Feedback</button>
+    </div>
+
+    <!-- TAB 1: GST INVOICE -->
+    <div id="tab1" class="card">
+      <h2>GST Invoice & Quotation Maker</h2>
+      <div class="no-print">
+        <label>Your Business / Shop Name (Auto-Saved)</label>
+        <input type="text" id="shopName" placeholder="e.g. Sharma Traders" oninput="saveShop()">
+        
+        <div class="row">
+          <div>
+            <label>Customer Name</label>
+            <input type="text" id="custName" placeholder="Client Name">
+          </div>
+          <div>
+            <label>GST %</label>
+            <select id="gstRate" onchange="renderBill()">
+              <option value="0">0% (No GST)</option>
+              <option value="5">5% GST</option>
+              <option value="12">12% GST</option>
+              <option value="18" selected>18% GST</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row">
+          <div style="flex:2;">
+            <label>Item Name</label>
+            <input type="text" id="itemName" placeholder="Product / Service">
+          </div>
+          <div>
+            <label>Qty</label>
+            <input type="number" id="itemQty" value="1">
+          </div>
+          <div>
+            <label>Price (₹)</label>
+            <input type="number" id="itemPrice" placeholder="500">
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="addItem()">+ Add Item to Bill</button>
+      </div>
+
+      <div id="billPreview" style="margin-top:16px; border-top:2px solid #e2e8f0; padding-top:12px;">
+        <h3 id="previewShop" style="margin:0;">Your Business Name</h3>
+        <small id="previewCust" style="color:#64748b;">Bill To: Customer</small>
+        <table>
+          <thead>
+            <tr><th>Item</th><th>Qty</th><th>Rate</th><th>Total</th></tr>
+          </thead>
+          <tbody id="billBody"></tbody>
+        </table>
+        <div class="total-box" id="billTotal">Grand Total: ₹0.00</div>
+      </div>
+
+      <div class="row no-print">
+        <button class="btn btn-success" onclick="window.print()">Download / Print PDF</button>
+        <button class="btn btn-outline" onclick="clearBill()">Clear Bill</button>
+      </div>
+    </div>
+
+    <!-- TAB 2: EXCEL / CSV TO CHART -->
+    <div id="tab2" class="card hidden">
+      <h2>Instant Data & Sales Chart Maker</h2>
+      <p style="font-size:13px; color:#64748b;">Apne Excel/Sales numbers neeche likhein (Format: Name, Amount) ya CSV file upload karein:</p>
+      <input type="file" id="csvFile" accept=".csv,.txt" onchange="loadCSV(event)">
+      <textarea id="dataInput" rows="4">Jan, 12000
+Feb, 18500
+Mar, 15000
+Apr, 24000</textarea>
+      <button class="btn btn-primary" onclick="generateChart()">Generate Report & Chart</button>
+      <div id="chartSummary" class="result-box hidden"></div>
+      <div id="chartBars" style="margin-top:14px;"></div>
+    </div>
+
+    <!-- TAB 3: OFFICE AI HELPER -->
+    <div id="tab3" class="card hidden">
+      <h2>Smart Office Text & Email Helper</h2>
+      <label>Select Task</label>
+      <select id="aiTask">
+        <option value="summary">Long Paragraph to Bullet Summary</option>
+        <option value="payment">Payment Reminder Message (Polite)</option>
+        <option value="leave">Office Leave Application</option>
+        <option value="quote">Quotation Cover Message</option>
+      </select>
+      <label>Enter Details / Paste Text</label>
+      <textarea id="aiInput" rows="4" placeholder="Yahan paragraph paste karein ya client/details likhein..."></textarea>
+      <button class="btn btn-primary" onclick="runOfficeHelper()">Generate Output</button>
+      <div id="aiOutput" class="result-box hidden"></div>
+      <button id="copyBtn" class="btn btn-outline hidden" onclick="copyOutput()">Copy Text</button>
+    </div>
+
+    <!-- TAB 4: UPI & LINK QR GENERATOR -->
+    <div id="tab4" class="card hidden">
+      <h2>UPI Payment & Link QR Maker</h2>
+      <label>QR Type Chunein</label>
+      <select id="qrType" onchange="toggleQRFields()">
+        <option value="upi">UPI Payment QR (Dukaan / Freelance)</option>
+        <option value="link">Website / WhatsApp / Text Link QR</option>
+      </select>
+
+      <div id="upiFields">
+        <label>Your UPI ID (e.g. name@okaxis / 9876543210@ybl)</label>
+        <input type="text" id="upiId" placeholder="yourname@upi">
+        <div class="row">
+          <div>
+            <label>Payee / Shop Name</label>
+            <input type="text" id="upiName" placeholder="Shop Name">
+          </div>
+          <div>
+            <label>Fixed Amount ₹ (Optional)</label>
+            <input type="number" id="upiAmt" placeholder="Leave empty for any">
+          </div>
+        </div>
+      </div>
+
+      <div id="linkFields" class="hidden">
+        <label>Website Link ya Text Daalein</label>
+        <input type="text" id="qrText" placeholder="https://daily4tools.github.io/office-ai/">
+      </div>
+
+      <button class="btn btn-primary" onclick="makeQR()">Generate QR Code</button>
+      <div id="qrcodeBox" class="hidden"></div>
+      <button id="dlQrBtn" class="btn btn-success hidden" onclick="downloadQR()">Download QR Image (PNG)</button>
+    </div>
+
+    <!-- TAB 5: SALARY SLIP & ATTENDANCE CALCULATOR -->
+    <div id="tab5" class="card hidden">
+      <h2>Salary Slip & Attendance Calculator</h2>
+      <div class="no-print">
+        <div class="row">
+          <div>
+            <label>Employee / Staff Name</label>
+            <input type="text" id="empName" placeholder="e.g. Rahul Kumar">
+          </div>
+          <div>
+            <label>Role / Designation</label>
+            <input type="text" id="empRole" placeholder="e.g. Sales Executive">
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label>Monthly Salary (₹)</label>
+            <input type="number" id="baseSalary" placeholder="15000">
+          </div>
+          <div>
+            <label>Total Days in Month</label>
+            <input type="number" id="totalDays" value="30">
+          </div>
+          <div>
+            <label>Present Days</label>
+            <input type="number" id="presentDays" value="28">
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label>Bonus / Overtime (₹)</label>
+            <input type="number" id="empBonus" value="0">
+          </div>
+          <div>
+            <label>Advance / Deduction (₹)</label>
+            <input type="number" id="empDeduct" value="0">
+          </div>
+        </div>
+
+        <button class="btn btn-primary" onclick="calcSalary()">Calculate & Generate Slip</button>
+      </div>
+
+      <div id="slipPreview" class="hidden" style="margin-top:16px; border:1px solid #cbd5e1; border-radius:10px; padding:14px;">
+        <h3 id="slipCompany" style="margin:0; text-align:center;">Company / Shop Name</h3>
+        <p style="text-align:center; font-size:12px; color:#64748b; margin:2px 0 12px;">OFFICIAL SALARY SLIP</p>
+        <div id="slipDetails" style="font-size:13px; line-height:1.7;"></div>
+        <div class="total-box" id="netPayBox">Net Payable: ₹0</div>
+      </div>
+
+      <button id="printSlipBtn" class="btn btn-success hidden no-print" onclick="window.print()">Download / Print Salary Slip</button>
+    </div>
+
+    <!-- TAB 6: PRIVATE GMAIL FEEDBACK & COMMENTS -->
+    <div id="tab6" class="card hidden">
+      <h2>Feedback & User Comments</h2>
+      <p style="font-size:13px; color:#64748b; margin-top:0;">Aapka message seedha admin tak pahunchega (100% Private):</p>
+      
+      <div class="row">
+        <div style="flex:2;">
+          <label>Your Name</label>
+          <input type="text" id="fbName" placeholder="Apna Naam likhein">
+        </div>
+        <div>
+          <label>Rating</label>
+          <select id="fbRating">
+            <option value="5 Stars">⭐⭐⭐⭐⭐ (5/5)</option>
+            <option value="4 Stars">⭐⭐⭐⭐ (4/5)</option>
+            <option value="3 Stars">⭐⭐⭐ (3/5)</option>
+          </select>
+        </div>
+      </div>
+
+      <label>Your Comment / Suggestion</label>
+      <textarea id="fbText" rows="3" placeholder="Apna feedback ya naye tool ka idea yahan likhein..."></textarea>
+      
+      <button id="fbSendBtn" class="btn btn-primary" onclick="postAndEmailComment()">Post Comment & Send</button>
+      <p id="fbStatus" style="font-size:12px; color:green; margin-top:8px;"></p>
+
+      <h3 style="font-size:15px; margin:18px 0 8px;">Recent Comments</h3>
+      <div id="commentsList"></div>
+    </div>
+
+    <div class="ad-slot">Advertisement Space (Bottom Banner)</div>
+
+    <div class="footer-privacy">
+      <strong>RobiDesk AI — Privacy & Security:</strong> Zero Server Storage — Aapka koi bhi bill, salary slip, ya file hamare server par save nahi hota; saara data aapke apne phone ke browser mein safe rehta hai. Free service ke liye third-party ads dikhaye ja sakte hain.
+    </div>
+  </div>
+
+  <script>
+    const FORMSUBMIT_ENDPOINT = "https://formsubmit.co/ajax/Singhrobin2494@gmail.com";
+
+    let items = [];
+
+    function switchTab(n, btn) {
+      for (let i = 1; i <= 6; i++) document.getElementById('tab' + i).classList.add('hidden');
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab' + n).classList.remove('hidden');
+      btn.classList.add('active');
+    }
+
+    function saveShop() {
+      const name = document.getElementById('shopName').value;
+      localStorage.setItem('office_shop_name', name);
+      document.getElementById('previewShop').innerText = name || 'Your Business Name';
+    }
+
+    function addItem() {
+      const name = document.getElementById('itemName').value.trim();
+      const qty = parseFloat(document.getElementById('itemQty').value) || 1;
+      const price = parseFloat(document.getElementById('itemPrice').value) || 0;
+      if (!name || price <= 0) return alert('Item name aur sahi price daalein');
+      items.push({ name, qty, price, total: qty * price });
+      document.getElementById('itemName').value = '';
+      document.getElementById('itemPrice').value = '';
+      renderBill();
+    }
+
+    function renderBill() {
+      const cust = document.getElementById('custName').value || 'Walk-in Customer';
+      document.getElementById('previewCust').innerText = 'Bill To: ' + cust + ' | Date: ' + new Date().toLocaleDateString();
+      const tbody = document.getElementById('billBody');
+      tbody.innerHTML = '';
+      let sub = 0;
+      items.forEach(it => {
+        sub += it.total;
+        tbody.innerHTML += `<tr><td>${it.name}</td><td>${it.qty}</td><td>₹${it.price}</td><td>₹${it.total.toFixed(2)}</td></tr>`;
+      });
+      const gst = parseFloat(document.getElementById('gstRate').value) || 0;
+      const gstAmt = (sub * gst) / 100;
+      const grand = sub + gstAmt;
+      document.getElementById('billTotal').innerHTML = `Subtotal: ₹${sub.toFixed(2)}<br>GST (${gst}%): ₹${gstAmt.toFixed(2)}<br><strong>Grand Total: ₹${grand.toFixed(2)}</strong>`;
+    }
+
+    function clearBill() { items = []; renderBill(); }
+
+    function loadCSV(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => { document.getElementById('dataInput').value = ev.target.result; generateChart(); };
+      reader.readAsText(file);
+    }
+
+    function generateChart() {
+      const lines = document.getElementById('dataInput').value.trim().split('\n');
+      let rows = [], total = 0, max = 0;
+      lines.forEach(line => {
+        const parts = line.split(',');
+        if (parts.length >= 2) {
+          const label = parts[0].trim();
+          const val = parseFloat(parts[1].replace(/[^0-9.-]/g, ''));
+          if (!isNaN(val)) { rows.push({ label, val }); total += val; if (val > max) max = val; }
+        }
+      });
+      if (!rows.length) return alert('Format sahi rakhein, jaise: Sales, 5000');
+      const avg = total / rows.length;
+      const sumBox = document.getElementById('chartSummary');
+      sumBox.classList.remove('hidden');
+      sumBox.innerText = `Total Entries: ${rows.length} | Total Sum: ₹${total.toLocaleString()} | Average: ₹${avg.toFixed(0)}`;
+      const bars = document.getElementById('chartBars');
+      bars.innerHTML = '';
+      rows.forEach(r => {
+        const pct = max > 0 ? (r.val / max) * 100 : 0;
+        bars.innerHTML += `<div class="bar-row"><div class="bar-label"><span>${r.label}</span><strong>₹${r.val.toLocaleString()}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div></div>`;
+      });
+    }
+
+    function runOfficeHelper() {
+      const task = document.getElementById('aiTask').value;
+      const text = document.getElementById('aiInput').value.trim();
+      let res = '';
+      if (task === 'summary') {
+        const sentences = text.split(/[.।!?]+/).map(s => s.trim()).filter(s => s.length > 5);
+        res = sentences.length ? 'Key Summary Points:\n• ' + sentences.slice(0, 5).join('\n• ') : 'Pehle upar koi paragraph paste karein.';
+      } else if (task === 'payment') {
+        res = `Namaste ${text || 'Sir/Madam'},\n\nYeh ek polite reminder hai ki aapka pending bill payment due hai. Kripya jald se jald payment clear karne ki kripa karein.\n\nDhanyawad!`;
+      } else if (task === 'leave') {
+        res = `Subject: Leave Application\n\nRespected Sir/Madam,\n\nMujhe zaroori kaam (${text || 'personal work'}) ki wajah se chhutti chahiye. Kripya meri leave approve karne ki kripa karein.\n\nThank you.`;
+      } else if (task === 'quote') {
+        res = `Hello ${text || 'Sir/Madam'},\n\nAapki requirement ke hisaab se humne best rates aur quotation taiyar kar liya hai. Kripya check karke batayein.\n\nBest Regards.`;
+      }
+      const out = document.getElementById('aiOutput');
+      out.classList.remove('hidden');
+      out.innerText = res;
+      document.getElementById('copyBtn').classList.remove('hidden');
+    }
+
+    function copyOutput() {
+      navigator.clipboard.writeText(document.getElementById('aiOutput').innerText);
+      alert('Text Copied!');
+    }
+
+    function toggleQRFields() {
+      const type = document.getElementById('qrType').value;
+      document.getElementById('upiFields').classList.toggle('hidden', type !== 'upi');
+      document.getElementById('linkFields').classList.toggle('hidden', type !== 'link');
+    }
+
+    function makeQR() {
+      const type = document.getElementById('qrType').value;
+      let payload = '';
+      if (type === 'upi') {
+        const upi = document.getElementById('upiId').value.trim();
+        const name = encodeURIComponent(document.getElementById('upiName').value.trim() || 'Merchant');
+        const amt = document.getElementById('upiAmt').value.trim();
+        if (!upi) return alert('Pehle apna UPI ID daalein');
+        payload = `upi://pay?pa=${upi}&pn=${name}&cu=INR` + (amt ? `&am=${amt}` : '');
+      } else {
+        payload = document.getElementById('qrText').value.trim();
+        if (!payload) return alert('Pehle koi Link ya Text daalein');
+      }
+      const box = document.getElementById('qrcodeBox');
+      box.innerHTML = '';
+      box.classList.remove('hidden');
+      new QRCode(box, { text: payload, width: 200, height: 200 });
+      document.getElementById('dlQrBtn').classList.remove('hidden');
+    }
+
+    function downloadQR() {
+      const img = document.querySelector('#qrcodeBox img');
+      const canvas = document.querySelector('#qrcodeBox canvas');
+      const url = img ? img.src : (canvas ? canvas.toDataURL('image/png') : '');
+      if (!url) return;
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'qr-code.png';
+      a.click();
+    }
+
+    function calcSalary() {
+      const emp = document.getElementById('empName').value.trim() || 'Employee';
+      const role = document.getElementById('empRole').value.trim() || 'Staff';
+      const base = parseFloat(document.getElementById('baseSalary').value) || 0;
+      const totalD = parseFloat(document.getElementById('totalDays').value) || 30;
+      const presD = parseFloat(document.getElementById('presentDays').value) || 0;
+      const bonus = parseFloat(document.getElementById('empBonus').value) || 0;
+      const deduct = parseFloat(document.getElementById('empDeduct').value) || 0;
+
+      if (base <= 0) return alert('Monthly Salary daalein');
+      const earned = (base / totalD) * presD;
+      const net = earned + bonus - deduct;
+
+      const shop = localStorage.getItem('office_shop_name') || 'Your Company / Shop';
+      document.getElementById('slipCompany').innerText = shop;
+      document.getElementById('slipDetails').innerHTML = `
+        <strong>Employee:</strong> ${emp} (${role})<br>
+        <strong>Date:</strong> ${new Date().toLocaleDateString()}<br>
+        <strong>Attendance:</strong> ${presD} / ${totalD} Days<br>
+        <strong>Earned Basic Salary:</strong> ₹${earned.toFixed(2)}<br>
+        <strong>Bonus / Overtime (+):</strong> ₹${bonus.toFixed(2)}<br>
+        <strong>Advance / Deduction (-):</strong> ₹${deduct.toFixed(2)}
+      `;
+      document.getElementById('netPayBox').innerHTML = `<strong>Net Payable Salary: ₹${net.toFixed(2)}</strong>`;
+      document.getElementById('slipPreview').classList.remove('hidden');
+      document.getElementById('printSlipBtn').classList.remove('hidden');
+    }
+
+    async function postAndEmailComment() {
+      const name = document.getElementById('fbName').value.trim() || 'Anonymous User';
+      const rating = document.getElementById('fbRating').value;
+      const text = document.getElementById('fbText').value.trim();
+      if (!text) return alert('Pehle apna comment likhein');
+
+      const btn = document.getElementById('fbSendBtn');
+      const status = document.getElementById('fbStatus');
+      btn.disabled = true;
+      btn.innerText = 'Sending...';
+
+      const comments = JSON.parse(localStorage.getItem('office_comments') || '[]');
+      comments.unshift({ name, rating, text, date: new Date().toLocaleDateString() });
+      localStorage.setItem('office_comments', JSON.stringify(comments));
+      renderComments();
+
+      try {
+        await fetch(FORMSUBMIT_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            _subject: 'New RobiDesk AI Feedback from ' + name,
+            _captcha: 'false',
+            Name: name,
+            Rating: rating,
+            Message: text
+          })
+        });
+        status.innerText = 'Shukriya! Aapka comment post ho gaya aur admin ko bhej diya gaya hai.';
+      } catch (err) {
+        status.innerText = 'Comment post ho gaya hai!';
+      }
+
+      document.getElementById('fbText').value = '';
+      btn.disabled = false;
+      btn.innerText = 'Post Comment & Send';
+    }
+
+    function renderComments() {
+      const defaultComments = [
+        { name: 'Amit Verma', rating: '5 Stars', text: 'GST Bill aur QR generator bahut fast kaam karta hai!', date: 'Recently' }
+      ];
+      const saved = JSON.parse(localStorage.getItem('office_comments') || '[]');
+      const all = [...saved, ...defaultComments];
+      const list = document.getElementById('commentsList');
+      list.innerHTML = '';
+      all.forEach(c => {
+        list.innerHTML += `
+          <div class="comment-item">
+            <div class="comment-head"><span>${c.name}</span><span>${c.rating}</span></div>
+            <div class="comment-text">${c.text}</div>
+            <small style="color:#94a3b8; font-size:11px;">${c.date}</small>
+          </div>`;
+      });
+    }
+
+    window.onload = function() {
+      const saved = localStorage.getItem('office_shop_name');
+      if (saved) {
+        document.getElementById('shopName').value = saved;
+        document.getElementById('previewShop').innerText = saved;
+      }
+      generateChart();
+      renderComments();
+    };
+  </script>
+</body>
+</html>
