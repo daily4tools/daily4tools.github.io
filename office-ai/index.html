@@ -186,11 +186,20 @@
     }
 
     @media print {
-      .navbar, .ad-slot, .nav-tabs, .no-print, .footer-privacy { display: none !important; }
-      body { background: white; }
-      .card { box-shadow: none; padding: 0; }
-      .card.hidden { display: none !important; }
-    }
+  .navbar, .ad-slot, .nav-tabs, .no-print, .footer-privacy, .card.hidden {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    padding: 0 !important;
+  }
+  .card {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+  }
+}
+
   </style>
 </head>
 <body>
