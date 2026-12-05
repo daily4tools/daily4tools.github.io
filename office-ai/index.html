@@ -9,9 +9,11 @@
   <link rel="apple-touch-icon" href="1796319207542.png">
   <meta name="google-site-verification" content="zJb-dT5iOPmGdpH7DU8Er9Ek-XgcEZn9BpM3ECHcbL4" />
   <script data-goatcounter="https://daily4tools.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script><style>
+        async src="//gc.zgo.at/count.js"></script>
+  <style>
     :root {
       --primary: #2563eb;
+      --primary-dark: #1d4ed8;
       --bg: #f1f5f9;
       --card: #ffffff;
       --text: #0f172a;
@@ -19,60 +21,73 @@
       --border: #e2e8f0;
       --success: #16a34a;
     }
-    * { box-sizing: border-box; font-family: 'Segoe UI', Roboto, sans-serif; }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
+    html, body { overflow-x: hidden; }
     body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 40px; }
 
     .navbar {
       background: linear-gradient(135deg, #0f172a, #1e3a8a);
       color: white;
-      padding: 18px 14px;
+      padding: 20px 16px;
       text-align: center;
       box-shadow: 0 4px 12px rgba(0,0,0,0.1);
     }
-    .navbar h1 { margin: 0; font-size: 22px; letter-spacing: 0.3px; }
-    .navbar p { margin: 4px 0 0; font-size: 12px; color: #cbd5e1; }
+    .navbar h1 { margin: 0; font-size: 24px; letter-spacing: 0.3px; }
+    .navbar p { margin: 4px 0 0; font-size: 13px; color: #cbd5e1; }
     .badge {
       display: inline-block;
       background: rgba(255,255,255,0.15);
-      padding: 4px 10px;
+      padding: 4px 12px;
       border-radius: 20px;
       font-size: 11px;
       margin-top: 8px;
     }
 
-    .container { max-width: 720px; margin: 0 auto; padding: 12px; }
+    .container { max-width: 780px; width: 100%; margin: 0 auto; padding: 14px; }
 
     .ad-slot {
       background: #e2e8f0;
       border: 1px dashed #94a3b8;
-      border-radius: 8px;
+      border-radius: 10px;
       padding: 10px;
       text-align: center;
       font-size: 12px;
       color: var(--muted);
-      margin: 10px 0;
+      margin: 12px 0;
+      min-height: 20px;
+      overflow: hidden;
     }
 
     .nav-tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
+      gap: 8px;
       background: var(--card);
-      padding: 6px;
+      padding: 8px;
       border-radius: 12px;
       box-shadow: 0 2px 6px rgba(0,0,0,0.05);
       margin-bottom: 14px;
     }
+    @media (min-width: 640px) {
+      .nav-tabs {
+        grid-template-columns: repeat(6, 1fr);
+      }
+      .navbar h1 { font-size: 28px; }
+      .card { padding: 22px; }
+    }
+
     .tab-btn {
       border: none;
       background: #f8fafc;
-      padding: 10px 4px;
+      padding: 11px 6px;
       border-radius: 8px;
       font-size: 12px;
       font-weight: 600;
       color: var(--muted);
       cursor: pointer;
+      transition: all 0.15s ease;
     }
+    .tab-btn:hover { background: #e2e8f0; color: var(--text); }
     .tab-btn.active {
       background: var(--primary);
       color: white;
@@ -86,8 +101,8 @@
       box-shadow: 0 4px 14px rgba(0,0,0,0.05);
       margin-bottom: 14px;
     }
-    .card h2 { margin: 0 0 10px; font-size: 18px; color: #1e293b; }
-    .hidden { display: none; }
+    .card h2 { margin: 0 0 10px; font-size: 19px; color: #1e293b; }
+    .hidden { display: none !important; }
 
     label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-top: 10px; }
     input, textarea, select {
@@ -98,11 +113,13 @@
       border-radius: 8px;
       font-size: 14px;
       outline: none;
+      background: #ffffff;
+      color: var(--text);
     }
     input:focus, textarea:focus, select:focus { border-color: var(--primary); }
 
-    .row { display: flex; gap: 8px; }
-    .row > div { flex: 1; }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .row > div { flex: 1 1 160px; min-width: 0; }
 
     .btn {
       width: 100%;
@@ -116,13 +133,15 @@
       text-decoration: none;
       display: inline-block;
       text-align: center;
+      transition: opacity 0.15s ease;
     }
+    .btn:hover { opacity: 0.94; }
     .btn-primary { background: var(--primary); color: white; }
     .btn-success { background: var(--success); color: white; }
     .btn-outline { background: #f8fafc; border: 1px solid var(--border); color: var(--text); }
 
     table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
-    th, td { border-bottom: 1px solid var(--border); padding: 8px 4px; text-align: left; }
+    th, td { border-bottom: 1px solid var(--border); padding: 8px 6px; text-align: left; word-break: break-word; }
     th { color: var(--muted); font-size: 12px; }
     .total-box {
       background: #f8fafc;
@@ -131,10 +150,11 @@
       margin-top: 12px;
       text-align: right;
       font-size: 15px;
+      border: 1px solid var(--border);
     }
 
     .bar-row { margin: 10px 0; }
-    .bar-label { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px; }
+    .bar-label { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px; gap: 8px; }
     .bar-track { background: #e2e8f0; height: 14px; border-radius: 8px; overflow: hidden; }
     .bar-fill { background: linear-gradient(90deg, #2563eb, #3b82f6); height: 100%; border-radius: 8px; }
 
@@ -146,11 +166,13 @@
       margin-top: 12px;
       font-size: 14px;
       white-space: pre-line;
+      word-break: break-word;
     }
 
     #qrcodeBox {
       display: flex;
       justify-content: center;
+      align-items: center;
       padding: 18px;
       background: #f8fafc;
       border-radius: 12px;
@@ -171,8 +193,9 @@
       font-size: 13px;
       font-weight: 600;
       color: #1e293b;
+      gap: 8px;
     }
-    .comment-text { font-size: 13px; color: #334155; margin-top: 6px; line-height: 1.4; white-space: pre-line; }
+    .comment-text { font-size: 13px; color: #334155; margin-top: 6px; line-height: 1.4; white-space: pre-line; word-break: break-word; }
 
     .footer-privacy {
       background: white;
@@ -185,21 +208,46 @@
       border: 1px solid var(--border);
     }
 
-    @media print {
-  .navbar, .ad-slot, .nav-tabs, .no-print, .footer-privacy, .card.hidden {
-    display: none !important;
-  }
-  body {
-    background: #ffffff !important;
-    padding: 0 !important;
-  }
-  .card {
-    box-shadow: none !important;
-    border: none !important;
-    padding: 0 !important;
-  }
-}
+    body.printing-active > * {
+      visibility: hidden !important;
+    }
+    body.printing-active .print-target,
+    body.printing-active .print-target * {
+      visibility: visible !important;
+    }
+    body.printing-active .print-target {
+      position: fixed !important;
+      left: 0 !important;
+      top: 0 !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding: 16px !important;
+      background: #ffffff !important;
+      border: none !important;
+      box-shadow: none !important;
+      z-index: 99999 !important;
+    }
 
+    @media print {
+      .navbar, .ad-slot, .nav-tabs, .no-print, .footer-privacy, .card.hidden {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .container {
+        max-width: 100% !important;
+        padding: 0 !important;
+      }
+      .card {
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -211,15 +259,15 @@
   </div>
 
   <div class="container">
-    <div class="ad-slot">
+    <div class="ad-slot"></div>
 
     <div class="nav-tabs">
-      <button class="tab-btn active" onclick="switchTab(1, this)">GST Bill</button>
-      <button class="tab-btn" onclick="switchTab(2, this)">Data Chart</button>
-      <button class="tab-btn" onclick="switchTab(3, this)">Office AI</button>
-      <button class="tab-btn" onclick="switchTab(4, this)">QR Maker</button>
-      <button class="tab-btn" onclick="switchTab(5, this)">Salary Slip</button>
-      <button class="tab-btn" onclick="switchTab(6, this)">Feedback</button>
+      <button type="button" class="tab-btn active" onclick="switchTab(1, this)">GST Bill</button>
+      <button type="button" class="tab-btn" onclick="switchTab(2, this)">Data Chart</button>
+      <button type="button" class="tab-btn" onclick="switchTab(3, this)">Office AI</button>
+      <button type="button" class="tab-btn" onclick="switchTab(4, this)">QR Maker</button>
+      <button type="button" class="tab-btn" onclick="switchTab(5, this)">Salary Slip</button>
+      <button type="button" class="tab-btn" onclick="switchTab(6, this)">Feedback</button>
     </div>
 
     <!-- TAB 1: GST INVOICE -->
@@ -246,20 +294,20 @@
         </div>
 
         <div class="row">
-          <div style="flex:2;">
+          <div style="flex:2 1 200px;">
             <label>Item Name</label>
             <input type="text" id="itemName" placeholder="Product / Service">
           </div>
           <div>
             <label>Qty</label>
-            <input type="number" id="itemQty" value="1" min="1">
+            <input type="number" id="itemQty" value="1" min="1" step="any">
           </div>
           <div>
             <label>Price (₹)</label>
             <input type="number" id="itemPrice" placeholder="500" min="0" step="any">
           </div>
         </div>
-        <button class="btn btn-primary" onclick="addItem()">+ Add Item to Bill</button>
+        <button type="button" class="btn btn-primary" onclick="addItem()">+ Add Item to Bill</button>
       </div>
 
       <div id="billPreview" style="margin-top:16px; border-top:2px solid #e2e8f0; padding-top:12px;">
@@ -275,8 +323,8 @@
       </div>
 
       <div class="row no-print">
-        <button class="btn btn-success" onclick="window.print()">Download / Print PDF</button>
-        <button class="btn btn-outline" onclick="clearBill()">Clear Bill</button>
+        <div><button type="button" class="btn btn-success" onclick="printSection('billPreview')">Download / Print PDF</button></div>
+        <div><button type="button" class="btn btn-outline" onclick="clearBill()">Clear Bill</button></div>
       </div>
     </div>
 
@@ -289,7 +337,7 @@
 Feb, 18500
 Mar, 15000
 Apr, 24000</textarea>
-      <button class="btn btn-primary" onclick="generateChart()">Generate Report & Chart</button>
+      <button type="button" class="btn btn-primary" onclick="generateChart()">Generate Report & Chart</button>
       <div id="chartSummary" class="result-box hidden"></div>
       <div id="chartBars" style="margin-top:14px;"></div>
     </div>
@@ -306,9 +354,9 @@ Apr, 24000</textarea>
       </select>
       <label>Enter Details / Paste Text</label>
       <textarea id="aiInput" rows="4" placeholder="Yahan paragraph paste karein ya client/details likhein..."></textarea>
-      <button class="btn btn-primary" onclick="runOfficeHelper()">Generate Output</button>
+      <button type="button" class="btn btn-primary" onclick="runOfficeHelper()">Generate Output</button>
       <div id="aiOutput" class="result-box hidden"></div>
-      <button id="copyBtn" class="btn btn-outline hidden" onclick="copyOutput()">Copy Text</button>
+      <button type="button" id="copyBtn" class="btn btn-outline hidden" onclick="copyOutput()">Copy Text</button>
     </div>
 
     <!-- TAB 4: UPI & LINK QR GENERATOR -->
@@ -340,9 +388,9 @@ Apr, 24000</textarea>
         <input type="text" id="qrText" placeholder="https://daily4tools.github.io/office-ai/">
       </div>
 
-      <button class="btn btn-primary" onclick="makeQR()">Generate QR Code</button>
+      <button type="button" class="btn btn-primary" onclick="makeQR()">Generate QR Code</button>
       <div id="qrcodeBox" class="hidden"></div>
-      <button id="dlQrBtn" class="btn btn-success hidden" onclick="downloadQR()">Download QR Image (PNG)</button>
+      <button type="button" id="dlQrBtn" class="btn btn-success hidden" onclick="downloadQR()">Download QR Image (PNG)</button>
     </div>
 
     <!-- TAB 5: SALARY SLIP & ATTENDANCE CALCULATOR -->
@@ -386,7 +434,7 @@ Apr, 24000</textarea>
           </div>
         </div>
 
-        <button class="btn btn-primary" onclick="calcSalary()">Calculate & Generate Slip</button>
+        <button type="button" class="btn btn-primary" onclick="calcSalary()">Calculate & Generate Slip</button>
       </div>
 
       <div id="slipPreview" class="hidden" style="margin-top:16px; border:1px solid #cbd5e1; border-radius:10px; padding:14px;">
@@ -396,7 +444,7 @@ Apr, 24000</textarea>
         <div class="total-box" id="netPayBox">Net Payable: ₹0</div>
       </div>
 
-      <button id="printSlipBtn" class="btn btn-success hidden no-print" onclick="window.print()">Download / Print Salary Slip</button>
+      <button type="button" id="printSlipBtn" class="btn btn-success hidden no-print" onclick="printSection('slipPreview')">Download / Print Salary Slip</button>
     </div>
 
     <!-- TAB 6: PRIVATE FEEDBACK & COMMENTS -->
@@ -405,12 +453,12 @@ Apr, 24000</textarea>
       <p style="font-size:13px; color:#64748b; margin-top:0;">Aapka message seedha admin tak pahunchega (100% Private):</p>
 
       <form id="fbForm" action="https://formsubmit.co/eb5ce70c1f3922349afe56f583685433" method="POST" target="hidden_iframe" onsubmit="saveLocalComment()">
-        <input type="hidden" name="_subject" value="New OfficeDesk AI Feedback">
+        <input type="hidden" name="_subject" value="New RobiDesk AI Feedback">
         <input type="hidden" name="_captcha" value="false">
         <input type="hidden" name="_template" value="table">
 
         <div class="row">
-          <div style="flex:2;">
+          <div style="flex:2 1 200px;">
             <label>Your Name</label>
             <input type="text" id="fbName" name="Name" placeholder="Apna Naam likhein" required>
           </div>
@@ -436,11 +484,13 @@ Apr, 24000</textarea>
       <div id="commentsList"></div>
     </div>
 
-    <div class="ad-slot"><script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/8373c712408be8edb5f97a1ca7d7a2be"></script>
-<div id="container-8373c712408be8edb5f97a1ca7d7a2be"></div>
+    <div class="ad-slot">
+      <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/8373c712408be8edb5f97a1ca7d7a2be"></script>
+      <div id="container-8373c712408be8edb5f97a1ca7d7a2be"></div>
+    </div>
 
     <div class="footer-privacy">
-      <strong>OfficeDesk AI — Privacy & Security:</strong> Zero Server Storage — Aapka koi bhi bill, salary slip, ya file hamare server par save nahi hota; saara data aapke apne phone ke browser mein safe rehta hai. Free service ke liye third-party ads dikhaye ja sakte hain.
+      <strong>RobiDesk AI — Privacy & Security:</strong> Zero Server Storage — Aapka koi bhi bill, salary slip, ya file hamare server par save nahi hota; saara data aapke apne device ke browser mein safe rehta hai. Free service ke liye third-party ads dikhaye ja sakte hain.
     </div>
   </div>
 
@@ -456,6 +506,31 @@ Apr, 24000</textarea>
       if (btn) btn.classList.add('active');
     }
 
+    function printSection(elementId) {
+      const target = document.getElementById(elementId);
+      if (!target) {
+        window.print();
+        return;
+      }
+      window.scrollTo(0, 0);
+      document.querySelectorAll('.print-target').forEach(el => el.classList.remove('print-target'));
+      target.classList.add('print-target');
+      document.body.classList.add('printing-active');
+
+      setTimeout(() => {
+        window.print();
+        setTimeout(() => {
+          document.body.classList.remove('printing-active');
+          target.classList.remove('print-target');
+        }, 300);
+      }, 150);
+    }
+
+    window.onafterprint = function() {
+      document.body.classList.remove('printing-active');
+      document.querySelectorAll('.print-target').forEach(el => el.classList.remove('print-target'));
+    };
+
     function saveShop() {
       const name = document.getElementById('shopName').value.trim();
       localStorage.setItem('office_shop_name', name);
@@ -470,293 +545,4 @@ Apr, 24000</textarea>
       if (!name || isNaN(price) || price <= 0) {
         return alert('Item name aur sahi price (0 se zyada) daalein');
       }
-      items.push({ name, qty, price, total: qty * price });
-      document.getElementById('itemName').value = '';
-      document.getElementById('itemPrice').value = '';
-      document.getElementById('itemQty').value = '1';
-      renderBill();
-    }
-
-    function renderBill() {
-      const cust = document.getElementById('custName').value.trim() || 'Walk-in Customer';
-      document.getElementById('previewCust').innerText = 'Bill To: ' + cust + ' | Date: ' + new Date().toLocaleDateString();
-      const tbody = document.getElementById('billBody');
-      tbody.innerHTML = '';
-      let sub = 0;
-
-      items.forEach(it => {
-        sub += it.total;
-        const tr = document.createElement('tr');
-
-        const tdName = document.createElement('td');
-        tdName.textContent = it.name;
-
-        const tdQty = document.createElement('td');
-        tdQty.textContent = it.qty;
-
-        const tdRate = document.createElement('td');
-        tdRate.textContent = '₹' + it.price;
-
-        const tdTotal = document.createElement('td');
-        tdTotal.textContent = '₹' + it.total.toFixed(2);
-
-        tr.append(tdName, tdQty, tdRate, tdTotal);
-        tbody.appendChild(tr);
-      });
-
-      const gst = parseFloat(document.getElementById('gstRate').value) || 0;
-      const gstAmt = (sub * gst) / 100;
-      const grand = sub + gstAmt;
-      document.getElementById('billTotal').innerHTML =
-        `Subtotal: ₹${sub.toFixed(2)}<br>GST (${gst}%): ₹${gstAmt.toFixed(2)}<br><strong>Grand Total: ₹${grand.toFixed(2)}</strong>`;
-    }
-
-    function clearBill() {
-      items = [];
-      renderBill();
-    }
-
-    function loadCSV(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = ev => {
-        document.getElementById('dataInput').value = ev.target.result;
-        generateChart();
-      };
-      reader.readAsText(file);
-    }
-
-    function generateChart() {
-      const lines = document.getElementById('dataInput').value.split('\n');
-      let rows = [], total = 0, max = 0;
-
-      lines.forEach(rawLine => {
-        const line = rawLine.trim();
-        if (!line) return;
-        const lastComma = line.lastIndexOf(',');
-        if (lastComma > 0) {
-          const label = line.slice(0, lastComma).trim();
-          const val = parseFloat(line.slice(lastComma + 1).replace(/[^0-9.-]/g, ''));
-          if (label && !isNaN(val)) {
-            rows.push({ label, val });
-            total += val;
-            if (val > max) max = val;
-          }
-        }
-      });
-
-      if (!rows.length) return alert('Format sahi rakhein, jaise: Sales, 5000');
-
-      const avg = total / rows.length;
-      const sumBox = document.getElementById('chartSummary');
-      sumBox.classList.remove('hidden');
-      sumBox.innerText = `Total Entries: ${rows.length} | Total Sum: ₹${total.toLocaleString()} | Average: ₹${avg.toFixed(0)}`;
-
-      const bars = document.getElementById('chartBars');
-      bars.innerHTML = '';
-      rows.forEach(r => {
-        const pct = max > 0 ? Math.max(0, (r.val / max) * 100) : 0;
-        const barRow = document.createElement('div');
-        barRow.className = 'bar-row';
-
-        const barLabel = document.createElement('div');
-        barLabel.className = 'bar-label';
-        const spanLabel = document.createElement('span');
-        spanLabel.textContent = r.label;
-        const strongVal = document.createElement('strong');
-        strongVal.textContent = '₹' + r.val.toLocaleString();
-        barLabel.append(spanLabel, strongVal);
-
-        const barTrack = document.createElement('div');
-        barTrack.className = 'bar-track';
-        const barFill = document.createElement('div');
-        barFill.className = 'bar-fill';
-        barFill.style.width = pct + '%';
-        barTrack.appendChild(barFill);
-
-        barRow.append(barLabel, barTrack);
-        bars.appendChild(barRow);
-      });
-    }
-
-    function runOfficeHelper() {
-      const task = document.getElementById('aiTask').value;
-      const text = document.getElementById('aiInput').value.trim();
-      let res = '';
-
-      if (task === 'summary') {
-        const sentences = text.split(/[.।!?]+/).map(s => s.trim()).filter(s => s.length > 5);
-        res = sentences.length
-          ? 'Key Summary Points:\n• ' + sentences.slice(0, 5).join('\n• ')
-          : 'Pehle upar koi paragraph paste karein.';
-      } else if (task === 'payment') {
-        const note = text ? `\nDetails: ${text}` : '';
-        res = `Namaste Sir/Madam,\n\nYeh ek polite reminder hai ki aapka pending bill payment due hai.${note}\nKripya jald se jald payment clear karne ki kripa karein.\n\nDhanyawad!`;
-      } else if (task === 'leave') {
-        res = `Subject: Leave Application\n\nRespected Sir/Madam,\n\nMujhe zaroori kaam (${text || 'personal work'}) ki wajah se chhutti chahiye. Kripya meri leave approve karne ki kripa karein.\n\nThank you.`;
-      } else if (task === 'quote') {
-        const clientLine = text && text.length < 60 && !text.includes('\n') ? `Hello ${text},` : 'Hello Sir/Madam,';
-        const extra = text && (text.length >= 60 || text.includes('\n')) ? `\nRequirement / Notes: ${text}` : '';
-        res = `${clientLine}\n\nAapki requirement ke hisaab se humne best rates aur quotation taiyar kar liya hai.${extra}\nKripya check karke batayein.\n\nBest Regards.`;
-      }
-
-      const out = document.getElementById('aiOutput');
-      out.classList.remove('hidden');
-      out.innerText = res;
-      document.getElementById('copyBtn').classList.remove('hidden');
-    }
-
-    function copyOutput() {
-      const text = document.getElementById('aiOutput').innerText;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => alert('Text Copied!')).catch(() => fallbackCopy(text));
-      } else {
-        fallbackCopy(text);
-      }
-    }
-
-    function fallbackCopy(text) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-      alert('Text Copied!');
-    }
-
-    function toggleQRFields() {
-      const type = document.getElementById('qrType').value;
-      document.getElementById('upiFields').classList.toggle('hidden', type !== 'upi');
-      document.getElementById('linkFields').classList.toggle('hidden', type !== 'link');
-    }
-
-    function makeQR() {
-      const type = document.getElementById('qrType').value;
-      let payload = '';
-      if (type === 'upi') {
-        const upi = document.getElementById('upiId').value.trim().replace(/\s+/g, '');
-        const name = encodeURIComponent(document.getElementById('upiName').value.trim() || 'Merchant');
-        const amt = document.getElementById('upiAmt').value.trim();
-        if (!upi) return alert('Pehle apna UPI ID daalein');
-        payload = `upi://pay?pa=${encodeURIComponent(upi)}&pn=${name}&cu=INR` + (amt ? `&am=${encodeURIComponent(amt)}` : '');
-      } else {
-        payload = document.getElementById('qrText').value.trim();
-        if (!payload) return alert('Pehle koi Link ya Text daalein');
-      }
-      const box = document.getElementById('qrcodeBox');
-      box.innerHTML = '';
-      box.classList.remove('hidden');
-      new QRCode(box, { text: payload, width: 200, height: 200 });
-      document.getElementById('dlQrBtn').classList.remove('hidden');
-    }
-
-    function downloadQR() {
-      const img = document.querySelector('#qrcodeBox img');
-      const canvas = document.querySelector('#qrcodeBox canvas');
-      const url = (img && img.src) ? img.src : (canvas ? canvas.toDataURL('image/png') : '');
-      if (!url) return;
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'qr-code.png';
-      a.click();
-    }
-
-    function calcSalary() {
-      const emp = document.getElementById('empName').value.trim() || 'Employee';
-      const role = document.getElementById('empRole').value.trim() || 'Staff';
-      const base = parseFloat(document.getElementById('baseSalary').value) || 0;
-      const totalD = parseFloat(document.getElementById('totalDays').value) || 30;
-      const presD = parseFloat(document.getElementById('presentDays').value) || 0;
-      const bonus = Math.max(0, parseFloat(document.getElementById('empBonus').value) || 0);
-      const deduct = Math.max(0, parseFloat(document.getElementById('empDeduct').value) || 0);
-
-      if (base <= 0) return alert('Monthly Salary daalein');
-      if (totalD <= 0) return alert('Total Days 0 se zyada hona chahiye');
-      if (presD < 0 || presD > totalD) return alert('Present Days 0 se Total Days ke beech hona chahiye');
-
-      const earned = (base / totalD) * presD;
-      const net = earned + bonus - deduct;
-
-      const shop = localStorage.getItem('office_shop_name') || 'Your Company / Shop';
-      document.getElementById('slipCompany').innerText = shop;
-      document.getElementById('slipDetails').innerHTML = `
-        <strong>Employee:</strong> ${emp} (${role})<br>
-        <strong>Date:</strong> ${new Date().toLocaleDateString()}<br>
-        <strong>Attendance:</strong> ${presD} / ${totalD} Days<br>
-        <strong>Earned Basic Salary:</strong> ₹${earned.toFixed(2)}<br>
-        <strong>Bonus / Overtime (+):</strong> ₹${bonus.toFixed(2)}<br>
-        <strong>Advance / Deduction (-):</strong> ₹${deduct.toFixed(2)}
-      `;
-      document.getElementById('netPayBox').innerHTML = `<strong>Net Payable Salary: ₹${net.toFixed(2)}</strong>`;
-      document.getElementById('slipPreview').classList.remove('hidden');
-      document.getElementById('printSlipBtn').classList.remove('hidden');
-    }
-
-    function saveLocalComment() {
-      const name = document.getElementById('fbName').value.trim() || 'Anonymous User';
-      const rating = document.getElementById('fbRating').value;
-      const text = document.getElementById('fbText').value.trim();
-      if (!text) return;
-      const comments = JSON.parse(localStorage.getItem('office_comments') || '[]');
-      comments.unshift({ name, rating, text, date: new Date().toLocaleDateString() });
-      localStorage.setItem('office_comments', JSON.stringify(comments));
-      renderComments();
-      document.getElementById('fbStatus').innerText = 'Shukriya! Aapka comment post ho gaya aur admin ko bhej diya gaya hai.';
-      setTimeout(() => { document.getElementById('fbText').value = ''; }, 300);
-    }
-
-    function renderComments() {
-      const defaultComments = [
-        { name: 'Rohan Verma', rating: '5 Stars', text: 'GST Bill aur QR generator bahut fast kaam karta hai!', date: 'Recently' }
-      ];
-      const saved = JSON.parse(localStorage.getItem('office_comments') || '[]');
-      const all = [...saved, ...defaultComments];
-      const list = document.getElementById('commentsList');
-      list.innerHTML = '';
-
-      all.forEach(c => {
-        const item = document.createElement('div');
-        item.className = 'comment-item';
-
-        const head = document.createElement('div');
-        head.className = 'comment-head';
-        const spanName = document.createElement('span');
-        spanName.textContent = c.name;
-        const spanRating = document.createElement('span');
-        spanRating.textContent = c.rating;
-        head.append(spanName, spanRating);
-
-        const body = document.createElement('div');
-        body.className = 'comment-text';
-        body.textContent = c.text;
-
-        const smallDate = document.createElement('small');
-        smallDate.style.color = '#94a3b8';
-        smallDate.style.fontSize = '11px';
-        smallDate.textContent = c.date;
-
-        item.append(head, body, smallDate);
-        list.appendChild(item);
-      });
-    }
-
-    window.onload = function() {
-      let saved = localStorage.getItem('office_shop_name');
-      if (saved && saved.trim().toLowerCase() === 'singh traders') {
-        localStorage.removeItem('office_shop_name');
-        saved = '';
-      }
-      if (saved) {
-        document.getElementById('shopName').value = saved;
-        document.getElementById('previewShop').innerText = saved;
-      }
-      renderBill();
-      generateChart();
-      renderComments();
-    };
-  </script>
-</body>
-</html>
-
+      items.push({ name, qty, p
