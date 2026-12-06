@@ -5,212 +5,448 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#1e3a8a">
+
+<!-- Google Site Verification: PRESERVED -->
 <meta name="google-site-verification" content="zJb-dT5iOPmGdpH7DU8Er9Ek-XgcEZn9BpM3ECHcbL4">
+
 <title>RobiDesk AI - Smart Office & Business Tools</title>
 <link rel="icon" href="1796319207542.png">
+
+<!-- QR Code Library -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<!-- GoatCounter Analytics: PRESERVED -->
 <script data-goatcounter="https://daily4tools.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+<!-- Advertisement Script: PRESERVED -->
 <script async src="https://bauval.org/21/8373c712408be8edb5f97a1ca7d7a2be"></script>
 
 <style>
-:root{--blue:#1e3a8a;--green:#15803d;--red:#b91c1c}
+:root{
+ --blue:#1e3a8a;
+ --light:#eff6ff;
+ --green:#15803d;
+ --red:#b91c1c;
+ --dark:#172554;
+}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#1e293b}
-header{background:linear-gradient(120deg,#1e3a8a,#2563eb);color:white;padding:24px 15px;text-align:center}
-header h1{margin:0;font-size:28px}
+html,body{overflow-x:hidden}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f1f5f9;
+ color:#1e293b;
+}
+header{
+ background:linear-gradient(120deg,#1e3a8a,#2563eb);
+ color:white;
+ padding:25px 15px;
+ text-align:center;
+}
+header h1{margin:0;font-size:29px}
 header p{margin:8px 0 0}
-nav{display:flex;gap:8px;overflow-x:auto;padding:12px;background:white;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px #0001}
-nav button{border:0;background:#e2e8f0;color:#1e293b;padding:11px 15px;border-radius:8px;white-space:nowrap;font-weight:bold;cursor:pointer}
+nav{
+ display:flex;
+ gap:8px;
+ overflow-x:auto;
+ padding:12px;
+ background:white;
+ position:sticky;
+ top:0;
+ z-index:5;
+ box-shadow:0 2px 8px #0001;
+ scrollbar-width:thin;
+}
+nav button{
+ border:0;
+ background:#e2e8f0;
+ color:#1e293b;
+ padding:11px 15px;
+ border-radius:8px;
+ white-space:nowrap;
+ font-weight:bold;
+ cursor:pointer;
+}
 nav button.active{background:var(--blue);color:white}
-main{max-width:1000px;margin:20px auto;padding:0 14px}
-.panel{display:none;background:white;padding:20px;border-radius:14px;box-shadow:0 3px 14px #0000000d;margin-bottom:20px}
+main{
+ max-width:1000px;
+ margin:20px auto;
+ padding:0 14px;
+}
+.panel{
+ display:none;
+ background:white;
+ padding:20px;
+ border-radius:14px;
+ box-shadow:0 3px 14px #0000000d;
+ margin-bottom:20px;
+}
 .panel.active{display:block}
 h2{color:var(--blue);margin-top:0}
 h3{margin-bottom:8px}
-input,select,textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:7px;margin:5px 0 12px;font-size:15px}
+input,select,textarea{
+ width:100%;
+ padding:11px;
+ border:1px solid #cbd5e1;
+ border-radius:7px;
+ margin:5px 0 12px;
+ font-size:15px;
+}
 textarea{min-height:90px;resize:vertical}
 label{font-weight:bold;font-size:14px}
-button.primary{background:var(--blue);color:white;border:0;padding:11px 16px;border-radius:7px;cursor:pointer;font-weight:bold}
-button.secondary{background:#e2e8f0;color:#1e293b;border:0;padding:10px 14px;border-radius:7px;cursor:pointer}
-button.danger{background:var(--red);color:white;border:0;padding:9px 13px;border-radius:7px;cursor:pointer}
+button{font-family:inherit}
+button.primary{
+ background:var(--blue);
+ color:white;
+ border:0;
+ padding:11px 16px;
+ border-radius:7px;
+ cursor:pointer;
+ font-weight:bold;
+}
+button.secondary{
+ background:#e2e8f0;
+ color:#1e293b;
+ border:0;
+ padding:10px 14px;
+ border-radius:7px;
+ cursor:pointer;
+}
+button.danger{
+ background:var(--red);
+ color:white;
+ border:0;
+ padding:9px 13px;
+ border-radius:7px;
+ cursor:pointer;
+}
 button:disabled{opacity:.5;cursor:not-allowed}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.row>*{flex:1}
-.item{border:1px solid #e2e8f0;padding:12px;border-radius:9px;margin:10px 0}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+ gap:12px;
+}
+.row{
+ display:flex;
+ gap:10px;
+ align-items:center;
+ flex-wrap:wrap;
+}
+.row>*{flex:1;min-width:130px}
+.item{
+ border:1px solid #e2e8f0;
+ padding:12px;
+ border-radius:9px;
+ margin:10px 0;
+}
 .item input{margin-bottom:0}
-.result{background:#eff6ff;padding:14px;border-radius:8px;margin-top:12px;overflow-wrap:anywhere}
+.result{
+ background:#eff6ff;
+ padding:14px;
+ border-radius:8px;
+ margin-top:12px;
+ overflow-wrap:anywhere;
+}
 .small{font-size:13px;color:#64748b}
-.total{font-size:20px;font-weight:bold;color:var(--green)}
-.bar{height:23px;background:#dbeafe;border-radius:5px;margin:7px 0;overflow:hidden}
-.bar span{display:block;height:100%;background:#2563eb}
+.total{
+ font-size:20px;
+ font-weight:bold;
+ color:var(--green);
+}
+.bar{
+ height:23px;
+ background:#dbeafe;
+ border-radius:5px;
+ margin:7px 0;
+ overflow:hidden;
+}
+.bar span{
+ display:block;
+ height:100%;
+ background:#2563eb;
+}
 #qrOutput{margin:15px 0}
-#qrOutput img,#qrOutput canvas{max-width:100%;height:auto}
-footer{text-align:center;padding:25px;color:#64748b;font-size:13px}
-.feedback-card{border:1px solid #e2e8f0;border-radius:8px;padding:12px;margin:9px 0;overflow-wrap:anywhere}
+#qrOutput img,#qrOutput canvas{
+ max-width:100%;
+ height:auto;
+}
+.ad-bottom-wrap{
+ background:white;
+ padding:14px;
+ border-radius:14px;
+ box-shadow:0 3px 14px #0000000d;
+ margin:18px 0;
+ text-align:center;
+ overflow:hidden;
+ min-height:70px;
+}
+.ad-label{
+ font-size:11px;
+ letter-spacing:.4px;
+ text-transform:uppercase;
+ color:#64748b;
+ margin-bottom:8px;
+}
+.ad-box{
+ max-width:100%;
+ overflow:hidden;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ min-height:40px;
+}
+.feedback-card{
+ border:1px solid #e2e8f0;
+ border-radius:8px;
+ padding:12px;
+ margin:9px 0;
+ overflow-wrap:anywhere;
+}
+footer{
+ text-align:center;
+ padding:25px;
+ color:#64748b;
+ font-size:13px;
+}
+@media(max-width:480px){
+ header h1{font-size:25px}
+ .panel{padding:15px}
+ nav{padding:9px}
+ nav button{padding:10px 12px;font-size:13px}
+ .row{flex-direction:column;align-items:stretch}
+ .row>*{width:100%}
+}
 @media print{
- body.print-bill #billPanel,body.print-salary #salaryPanel{display:block!important;box-shadow:none;border:0}
- body.print-bill main>*:not(#billPanel),body.print-salary main>*:not(#salaryPanel),body.print-bill header,body.print-salary header,body.print-bill nav,body.print-salary nav,body.print-bill footer,body.print-salary footer{display:none!important}
+ body.print-bill #billPanel,
+ body.print-salary #salaryPanel{
+  display:block!important;
+  box-shadow:none;
+  border:0;
+ }
+ body.print-bill main>*:not(#billPanel),
+ body.print-salary main>*:not(#salaryPanel),
+ body.print-bill header,
+ body.print-salary header,
+ body.print-bill nav,
+ body.print-salary nav,
+ body.print-bill footer,
+ body.print-salary footer,
+ .ad-bottom-wrap{
+  display:none!important;
+ }
  body{background:white}
 }
 </style>
 </head>
 
 <body>
+
 <header>
-<h1>RobiDesk AI</h1>
-<p>Smart Office & Business Tools</p>
+ <h1>RobiDesk AI</h1>
+ <p>Smart Office & Business Tools</p>
 </header>
 
 <nav>
-<button class="active" data-tab="billPanel">GST Bill</button>
-<button data-tab="chartPanel">Data Chart</button>
-<button data-tab="officePanel">Office Helper</button>
-<button data-tab="qrPanel">QR Maker</button>
-<button data-tab="salaryPanel">Salary Slip</button>
-<button data-tab="feedbackPanel">Feedback</button>
+ <button class="active" data-tab="billPanel">GST Bill</button>
+ <button data-tab="chartPanel">Data Chart</button>
+ <button data-tab="officePanel">Office Helper</button>
+ <button data-tab="qrPanel">QR Maker</button>
+ <button data-tab="salaryPanel">Salary Slip</button>
+ <button data-tab="feedbackPanel">Feedback</button>
 </nav>
 
 <main>
 
+<!-- GST BILL -->
 <section class="panel active" id="billPanel">
-<h2>GST Bill / Invoice Maker</h2>
-<label>Shop Name</label>
-<input id="shopName" placeholder="Enter shop name">
+ <h2>GST Bill / Invoice Maker</h2>
 
-<div class="grid">
-<div><label>Customer Name</label><input id="customerName" placeholder="Customer name"></div>
-<div>
-<label>GST Rate</label>
-<select id="gstRate">
-<option value="0">0%</option>
-<option value="5">5%</option>
-<option value="12">12%</option>
-<option value="18" selected>18%</option>
-</select>
-</div>
-</div>
+ <label>Shop Name</label>
+ <input id="shopName" placeholder="Enter shop name" maxlength="100">
 
-<h3>Items</h3>
-<div id="billItems"></div>
-<button class="secondary" id="addItem">+ Add Item</button>
+ <div class="grid">
+  <div>
+   <label>Customer Name</label>
+   <input id="customerName" placeholder="Customer name" maxlength="100">
+  </div>
+  <div>
+   <label>GST Rate</label>
+   <select id="gstRate">
+    <option value="0">0%</option>
+    <option value="5">5%</option>
+    <option value="12">12%</option>
+    <option value="18" selected>18%</option>
+   </select>
+  </div>
+ </div>
 
-<div class="result">
-<p>Subtotal: ₹<span id="subtotal">0.00</span></p>
-<p>GST: ₹<span id="gstAmount">0.00</span></p>
-<p class="total">Grand Total: ₹<span id="grandTotal">0.00</span></p>
-</div>
+ <h3>Items</h3>
+ <div id="billItems"></div>
+ <button class="secondary" id="addItem">+ Add Item</button>
 
-<div class="row" style="margin-top:15px">
-<button class="primary" id="printBill">Print / Save PDF</button>
-<button class="secondary" id="resetBill">Reset Bill</button>
-</div>
+ <div class="result">
+  <p>Subtotal: ₹<span id="subtotal">0.00</span></p>
+  <p>GST: ₹<span id="gstAmount">0.00</span></p>
+  <p class="total">Grand Total: ₹<span id="grandTotal">0.00</span></p>
+ </div>
+
+ <div class="row" style="margin-top:15px">
+  <button class="primary" id="printBill">Print / Save PDF</button>
+  <button class="secondary" id="resetBill">Reset Bill</button>
+ </div>
 </section>
 
+<!-- DATA CHART -->
 <section class="panel" id="chartPanel">
-<h2>Data Chart</h2>
-<p class="small">Enter one record per line: Name, Amount. You can also upload a CSV file.</p>
-<label>Data</label>
-<textarea id="chartInput" placeholder="Shop A,5000&#10;Shop B,7500&#10;Shop C,3000"></textarea>
-<label>Upload CSV (maximum 2 MB)</label>
-<input type="file" id="csvFile" accept=".csv,text/csv">
-<button class="primary" id="makeChart">Generate Chart</button>
-<div id="chartResult" class="result">Your report will appear here.</div>
+ <h2>Data Chart</h2>
+ <p class="small">Enter one record per line: Name, Amount. You can also upload a CSV file.</p>
+
+ <label>Data</label>
+ <textarea id="chartInput" placeholder="Shop A,5000&#10;Shop B,7500&#10;Shop C,3000"></textarea>
+
+ <label>Upload CSV (maximum 2 MB)</label>
+ <input type="file" id="csvFile" accept=".csv,text/csv">
+
+ <button class="primary" id="makeChart">Generate Chart</button>
+ <div id="chartResult" class="result">Your report will appear here.</div>
 </section>
 
+<!-- OFFICE HELPER -->
 <section class="panel" id="officePanel">
-<h2>Office Helper</h2>
-<p class="small">These are built-in writing templates, not an external AI service.</p>
-<label>Choose Tool</label>
-<select id="officeType">
-<option value="summary">Convert text to bullet points</option>
-<option value="reminder">Polite Payment Reminder</option>
-<option value="leave">Leave Application</option>
-<option value="quotation">Quotation Message</option>
-</select>
-<label>Enter Details / Text</label>
-<textarea id="officeInput" placeholder="Enter your text or details here..."></textarea>
-<button class="primary" id="generateOffice">Generate Text</button>
-<div class="result">
-<label>Output</label>
-<textarea id="officeOutput" readonly placeholder="Generated text will appear here"></textarea>
-<button class="secondary" id="copyOffice">Copy Output</button>
-</div>
+ <h2>Office Helper</h2>
+ <p class="small">These are built-in writing templates, not an external AI service.</p>
+
+ <label>Choose Tool</label>
+ <select id="officeType">
+  <option value="summary">Convert text to bullet points</option>
+  <option value="reminder">Polite Payment Reminder</option>
+  <option value="leave">Leave Application</option>
+  <option value="quotation">Quotation Message</option>
+ </select>
+
+ <label>Enter Details / Text</label>
+ <textarea id="officeInput" placeholder="Enter your text or details here..."></textarea>
+
+ <button class="primary" id="generateOffice">Generate Text</button>
+
+ <div class="result">
+  <label>Output</label>
+  <textarea id="officeOutput" readonly placeholder="Generated text will appear here"></textarea>
+  <button class="secondary" id="copyOffice">Copy Output</button>
+ </div>
 </section>
 
+<!-- QR MAKER -->
 <section class="panel" id="qrPanel">
-<h2>QR Code Maker</h2>
-<label>QR Type</label>
-<select id="qrType">
-<option value="upi">UPI Payment QR</option>
-<option value="text">Text / Website Link</option>
-</select>
+ <h2>QR Code Maker</h2>
 
-<div id="upiFields">
-<label>UPI ID</label>
-<input id="upiId" placeholder="example@upi">
-<label>Payee Name</label>
-<input id="payeeName" placeholder="Shop Name">
-<label>Amount (optional)</label>
-<input id="upiAmount" type="number" min="0" step="0.01" placeholder="Enter amount">
-</div>
+ <label>QR Type</label>
+ <select id="qrType">
+  <option value="upi">UPI Payment QR</option>
+  <option value="text">Text / Website Link</option>
+ </select>
 
-<div id="textFields" style="display:none">
-<label>Text or Website Link</label>
-<textarea id="qrText" placeholder="Enter text or URL"></textarea>
-</div>
+ <div id="upiFields">
+  <label>UPI ID</label>
+  <input id="upiId" placeholder="example@upi">
 
-<button class="primary" id="generateQR">Generate QR Code</button>
-<div id="qrOutput"></div>
-<button class="secondary" id="downloadQR" disabled>Download PNG</button>
+  <label>Payee Name</label>
+  <input id="payeeName" placeholder="Shop Name">
+
+  <label>Amount (optional)</label>
+  <input id="upiAmount" type="number" min="0" step="0.01" placeholder="Enter amount">
+ </div>
+
+ <div id="textFields" style="display:none">
+  <label>Text or Website Link</label>
+  <textarea id="qrText" placeholder="Enter text or URL"></textarea>
+ </div>
+
+ <button class="primary" id="generateQR">Generate QR Code</button>
+ <div id="qrOutput"></div>
+ <button class="secondary" id="downloadQR" disabled>Download PNG</button>
 </section>
 
+<!-- SALARY SLIP -->
 <section class="panel" id="salaryPanel">
-<h2>Salary Slip Generator</h2>
-<div class="grid">
-<div><label>Employee Name</label><input id="employeeName" placeholder="Employee name"></div>
-<div><label>Designation</label><input id="employeeRole" placeholder="Job role"></div>
-<div><label>Monthly Salary (₹)</label><input id="salary" type="number" min="0" step="0.01"></div>
-<div><label>Total Working Days</label><input id="totalDays" type="number" min="1" step="1" value="30"></div>
-<div><label>Present Days</label><input id="presentDays" type="number" min="0" step="1" value="30"></div>
-<div><label>Bonus (₹)</label><input id="bonus" type="number" min="0" step="0.01" value="0"></div>
-<div><label>Deduction (₹)</label><input id="deduction" type="number" min="0" step="0.01" value="0"></div>
-</div>
+ <h2>Salary Slip Generator</h2>
 
-<button class="primary" id="generateSalary">Generate Salary Slip</button>
-<div id="salaryOutput" class="result"></div>
-<button class="secondary" id="printSalary" disabled>Print / Save PDF</button>
+ <div class="grid">
+  <div>
+   <label>Employee Name</label>
+   <input id="employeeName" placeholder="Employee name" maxlength="100">
+  </div>
+  <div>
+   <label>Designation</label>
+   <input id="employeeRole" placeholder="Job role" maxlength="100">
+  </div>
+  <div>
+   <label>Monthly Salary (₹)</label>
+   <input id="salary" type="number" min="0" max="1000000000" step="0.01">
+  </div>
+  <div>
+   <label>Total Working Days</label>
+   <input id="totalDays" type="number" min="1" max="366" step="1" value="30">
+  </div>
+  <div>
+   <label>Present Days</label>
+   <input id="presentDays" type="number" min="0" max="366" step="1" value="30">
+  </div>
+  <div>
+   <label>Bonus (₹)</label>
+   <input id="bonus" type="number" min="0" step="0.01" value="0">
+  </div>
+  <div>
+   <label>Deduction (₹)</label>
+   <input id="deduction" type="number" min="0" step="0.01" value="0">
+  </div>
+ </div>
+
+ <button class="primary" id="generateSalary">Generate Salary Slip</button>
+ <div id="salaryOutput" class="result"></div>
+ <button class="secondary" id="printSalary" disabled>Print / Save PDF</button>
 </section>
 
+<!-- FEEDBACK -->
 <section class="panel" id="feedbackPanel">
-<h2>Feedback</h2>
-<p class="small">Your feedback is saved only in this browser on this device. It is not sent by Gmail or email.</p>
-<label>Name (optional)</label>
-<input id="feedbackName" maxlength="60" placeholder="Your name">
+ <h2>Feedback</h2>
+ <p class="small">Your feedback is saved only in this browser on this device. It is not sent by Gmail or email.</p>
 
-<label>Rating</label>
-<select id="feedbackRating">
-<option value="5">★★★★★ Excellent</option>
-<option value="4">★★★★ Very Good</option>
-<option value="3">★★★ Good</option>
-<option value="2">★★ Fair</option>
-<option value="1">★ Needs Improvement</option>
-</select>
+ <label>Name (optional)</label>
+ <input id="feedbackName" maxlength="60" placeholder="Your name">
 
-<label>Your Comment</label>
-<textarea id="feedbackComment" maxlength="1000" placeholder="Write your feedback..."></textarea>
-<button class="primary" id="saveFeedback">Save Feedback</button>
-<p id="feedbackStatus" class="small" aria-live="polite"></p>
-<h3>Saved Feedback</h3>
-<div id="feedbackList"></div>
-<button class="danger" id="clearFeedback">Clear All Local Feedback</button>
+ <label>Rating</label>
+ <select id="feedbackRating">
+  <option value="5">★★★★★ Excellent</option>
+  <option value="4">★★★★ Very Good</option>
+  <option value="3">★★★ Good</option>
+  <option value="2">★★ Fair</option>
+  <option value="1">★ Needs Improvement</option>
+ </select>
+
+ <label>Your Comment</label>
+ <textarea id="feedbackComment" maxlength="1000" placeholder="Write your feedback..."></textarea>
+
+ <button class="primary" id="saveFeedback">Save Feedback</button>
+ <p id="feedbackStatus" class="small" aria-live="polite"></p>
+
+ <h3>Saved Feedback</h3>
+ <div id="feedbackList"></div>
+
+ <button class="danger" id="clearFeedback">Clear All Local Feedback</button>
 </section>
+
+<!-- ADVERTISEMENT AREA: PRESERVED -->
+<aside class="ad-bottom-wrap" aria-label="Advertisement">
+ <div class="ad-label">Advertisement</div>
+ <div class="ad-box" id="container-8373c712408be8edb5f97a1ca7d7a2be"></div>
+</aside>
 
 </main>
 
 <footer>
-<p>© 2026 RobiDesk AI. All rights reserved.</p>
-<p>Tool entries and feedback are stored locally in your browser. Analytics and advertising scripts may process technical data according to their own policies.</p>
+ <p>© 2026 RobiDesk AI. All rights reserved.</p>
+ <p>Tool entries and feedback are stored locally in your browser. Analytics and advertising scripts may process technical data according to their own policies.</p>
 </footer>
 
 <script>
@@ -222,6 +458,10 @@ const money = n => Number(n).toFixed(2);
 function safeNumber(value){
  const n=Number(value);
  return Number.isFinite(n)?n:NaN;
+}
+
+function showError(message){
+ alert(message);
 }
 
 // NAVIGATION
@@ -238,10 +478,10 @@ document.querySelectorAll("nav button").forEach(button=>{
 let billItemCount=0;
 
 function addBillItem(name="",qty="1",price=""){
- const id=++billItemCount;
+ billItemCount++;
+
  const item=document.createElement("div");
  item.className="item";
- item.dataset.itemId=id;
 
  const row=document.createElement("div");
  row.className="grid";
@@ -250,26 +490,34 @@ function addBillItem(name="",qty="1",price=""){
   const wrap=document.createElement("div");
   const label=document.createElement("label");
   label.textContent=labelText;
+
   const input=document.createElement("input");
   input.type=type;
   input.value=value;
   input.placeholder=placeholder||"";
-  if(type==="number"){input.min="0";input.step="0.01";}
+
+  if(type==="number"){
+   input.min=labelText==="Quantity"?"0.01":"0";
+   input.step="0.01";
+   input.max=labelText==="Quantity"?"1000000":"100000000";
+  }
+
   input.addEventListener("input",calculateBill);
   wrap.append(label,input);
-  return wrap;
+  return {wrap,input};
  }
 
- row.append(
-  field("Item Name","text",name,"Product name"),
-  field("Quantity","number",qty),
-  field("Price (₹)","number",price)
- );
+ const nameField=field("Item Name","text",name,"Product name");
+ const qtyField=field("Quantity","number",qty);
+ const priceField=field("Price (₹)","number",price);
+
+ row.append(nameField.wrap,qtyField.wrap,priceField.wrap);
 
  const remove=document.createElement("button");
  remove.className="danger";
- remove.textContent="Remove";
  remove.type="button";
+ remove.textContent="Remove";
+
  remove.addEventListener("click",()=>{
   item.remove();
   calculateBill();
@@ -283,16 +531,22 @@ function addBillItem(name="",qty="1",price=""){
 function calculateBill(){
  let subtotal=0;
  let valid=true;
+ const items=document.querySelectorAll("#billItems .item");
 
- document.querySelectorAll("#billItems .item").forEach(item=>{
+ if(!items.length)valid=false;
+
+ items.forEach(item=>{
   const inputs=item.querySelectorAll("input");
+  const name=inputs[0].value.trim();
   const qty=safeNumber(inputs[1].value);
   const price=safeNumber(inputs[2].value);
 
-  if(!Number.isFinite(qty)||!Number.isFinite(price)||qty<=0||price<0||qty>1000000||price>100000000){
+  if(!name||!Number.isFinite(qty)||!Number.isFinite(price)||
+     qty<=0||price<0||qty>1000000||price>100000000){
    valid=false;
    return;
   }
+
   subtotal+=qty*price;
  });
 
@@ -300,7 +554,9 @@ function calculateBill(){
  const gst=subtotal*rate/100;
  const grand=subtotal+gst;
 
- if(!Number.isFinite(subtotal)||!Number.isFinite(gst)||!Number.isFinite(grand))valid=false;
+ if(!Number.isFinite(subtotal)||!Number.isFinite(gst)||!Number.isFinite(grand)){
+  valid=false;
+ }
 
  $("subtotal").textContent=valid?money(subtotal):"Invalid";
  $("gstAmount").textContent=valid?money(gst):"Invalid";
@@ -328,16 +584,18 @@ function printSection(className){
  document.body.classList.remove("print-bill","print-salary");
  document.body.classList.add(className);
 
- window.addEventListener("afterprint",()=>{
+ const cleanup=()=>{
   document.body.classList.remove("print-bill","print-salary");
- },{once:true});
+  window.removeEventListener("afterprint",cleanup);
+ };
 
+ window.addEventListener("afterprint",cleanup);
  window.print();
 }
 
 $("printBill").addEventListener("click",()=>{
  if(!calculateBill()){
-  alert("Please enter valid item quantities and prices.");
+  showError("Please enter valid item names, quantities and prices.");
   return;
  }
  printSection("print-bill");
@@ -352,7 +610,8 @@ $("resetBill").addEventListener("click",()=>{
 // DATA CHART
 function parseCSVLine(line){
  const fields=[];
- let value="",quoted=false;
+ let value="";
+ let quoted=false;
 
  for(let i=0;i<line.length;i++){
   const c=line[i];
@@ -391,6 +650,7 @@ function parseChartData(text){
   if(!name||!Number.isFinite(amount))continue;
   rows.push({name,amount});
  }
+
  return rows;
 }
 
@@ -399,7 +659,7 @@ $("csvFile").addEventListener("change",async event=>{
  if(!file)return;
 
  if(file.size>2*1024*1024){
-  alert("CSV file must be 2 MB or smaller.");
+  showError("CSV file must be 2 MB or smaller.");
   event.target.value="";
   return;
  }
@@ -407,7 +667,7 @@ $("csvFile").addEventListener("change",async event=>{
  try{
   $("chartInput").value=await file.text();
  }catch(e){
-  alert("Could not read this file.");
+  showError("Could not read this file.");
  }
 });
 
@@ -421,7 +681,9 @@ $("makeChart").addEventListener("click",()=>{
   return;
  }
 
- let total=0,max=0;
+ let total=0;
+ let max=0;
+
  for(const row of rows){
   total+=row.amount;
   max=Math.max(max,Math.abs(row.amount));
@@ -457,7 +719,7 @@ $("generateOffice").addEventListener("click",()=>{
  const input=$("officeInput").value.trim();
 
  if(!input){
-  alert("Please enter details first.");
+  showError("Please enter details first.");
   return;
  }
 
@@ -542,15 +804,29 @@ $("copyOffice").addEventListener("click",async()=>{
 });
 
 // QR MAKER
+let qrReady=false;
+
 $("qrType").addEventListener("change",()=>{
  const upi=$("qrType").value==="upi";
+
  $("upiFields").style.display=upi?"block":"none";
  $("textFields").style.display=upi?"none":"block";
+
+ qrReady=false;
+ $("qrOutput").replaceChildren();
+ $("downloadQR").disabled=true;
+});
+
+["upiId","payeeName","upiAmount","qrText"].forEach(id=>{
+ $(id).addEventListener("input",()=>{
+  qrReady=false;
+  $("downloadQR").disabled=true;
+ });
 });
 
 $("generateQR").addEventListener("click",()=>{
  if(typeof QRCode==="undefined"){
-  alert("QR library could not load. Check your internet connection.");
+  showError("QR library could not load. Check your internet connection.");
   return;
  }
 
@@ -562,12 +838,12 @@ $("generateQR").addEventListener("click",()=>{
   const amount=$("upiAmount").value.trim();
 
   if(!id||!payee){
-   alert("Enter UPI ID and payee name.");
+   showError("Enter UPI ID and payee name.");
    return;
   }
 
   if(amount&&(!Number.isFinite(Number(amount))||Number(amount)<=0)){
-   alert("Enter a valid payment amount.");
+   showError("Enter a valid payment amount.");
    return;
   }
 
@@ -580,14 +856,16 @@ $("generateQR").addEventListener("click",()=>{
   data=$("qrText").value.trim();
 
   if(!data){
-   alert("Enter text or a link.");
+   showError("Enter text or a link.");
    return;
   }
  }
 
- try{
-  $("qrOutput").replaceChildren();
+ $("qrOutput").replaceChildren();
+ qrReady=false;
+ $("downloadQR").disabled=true;
 
+ try{
   new QRCode($("qrOutput"),{
    text:data,
    width:220,
@@ -595,15 +873,20 @@ $("generateQR").addEventListener("click",()=>{
    correctLevel:QRCode.CorrectLevel.H
   });
 
+  qrReady=true;
   $("downloadQR").disabled=false;
 
  }catch(e){
-  $("downloadQR").disabled=true;
-  alert("Could not generate QR code.");
+  showError("Could not generate QR code.");
  }
 });
 
 $("downloadQR").addEventListener("click",()=>{
+ if(!qrReady){
+  showError("Please generate a new QR code first.");
+  return;
+ }
+
  try{
   const canvas=$("qrOutput").querySelector("canvas");
   const img=$("qrOutput").querySelector("img");
@@ -616,7 +899,7 @@ $("downloadQR").addEventListener("click",()=>{
   }
 
   if(!url){
-   alert("Generate the QR code first and try again.");
+   showError("QR image is not ready. Please try again.");
    return;
   }
 
@@ -628,7 +911,7 @@ $("downloadQR").addEventListener("click",()=>{
   link.remove();
 
  }catch(e){
-  alert("Could not download QR. Please try again.");
+  showError("Could not download QR. Please try again.");
  }
 });
 
@@ -644,17 +927,24 @@ $("generateSalary").addEventListener("click",()=>{
  const bonus=safeNumber($("bonus").value);
  const deduction=safeNumber($("deduction").value);
 
+ salaryReady=false;
+ $("printSalary").disabled=true;
+ $("salaryOutput").replaceChildren();
+
  if(!name||!role){
-  alert("Enter employee name and designation.");
+  showError("Enter employee name and designation.");
   return;
  }
 
- if(!Number.isFinite(salary)||salary<0||salary>1000000000||
- !Number.isInteger(totalDays)||totalDays<1||totalDays>366||
- !Number.isInteger(presentDays)||presentDays<0||presentDays>totalDays||
- !Number.isFinite(bonus)||bonus<0||bonus>1000000000||
- !Number.isFinite(deduction)||deduction<0||deduction>1000000000){
-  alert("Please enter valid salary and attendance details.");
+ if($("salary").value.trim()===""||
+    $("bonus").value.trim()===""||
+    $("deduction").value.trim()===""||
+    !Number.isFinite(salary)||salary<0||salary>1000000000||
+    !Number.isInteger(totalDays)||totalDays<1||totalDays>366||
+    !Number.isInteger(presentDays)||presentDays<0||presentDays>totalDays||
+    !Number.isFinite(bonus)||bonus<0||bonus>1000000000||
+    !Number.isFinite(deduction)||deduction<0||deduction>1000000000){
+  showError("Please enter valid salary and attendance details.");
   return;
  }
 
@@ -663,12 +953,11 @@ $("generateSalary").addEventListener("click",()=>{
  const net=gross-deduction;
 
  if(!Number.isFinite(net)||deduction>gross){
-  alert("Deduction cannot be greater than gross salary.");
+  showError("Deduction cannot be greater than gross salary.");
   return;
  }
 
  const output=$("salaryOutput");
- output.replaceChildren();
 
  const title=document.createElement("h3");
  title.textContent="Salary Slip";
@@ -796,5 +1085,6 @@ $("clearFeedback").addEventListener("click",()=>{
 
 renderFeedback();
 </script>
+
 </body>
 </html>
