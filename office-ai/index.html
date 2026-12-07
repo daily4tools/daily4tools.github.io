@@ -216,25 +216,96 @@ footer{
  .row{flex-direction:column;align-items:stretch}
  .row>*{width:100%}
 }
-@media print{
- body.print-bill #billPanel,
- body.print-salary #salaryPanel{
-  display:block!important;
-  box-shadow:none;
-  border:0;
- }
- body.print-bill main>*:not(#billPanel),
- body.print-salary main>*:not(#salaryPanel),
- body.print-bill header,
- body.print-salary header,
- body.print-bill nav,
- body.print-salary nav,
- body.print-bill footer,
- body.print-salary footer,
- .ad-bottom-wrap{
-  display:none!important;
- }
- body{background:white}
+@media print {
+
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  body {
+    background: white !important;
+    color: black !important;
+  }
+
+  body.print-bill header,
+  body.print-salary header,
+  body.print-bill nav,
+  body.print-salary nav,
+  body.print-bill footer,
+  body.print-salary footer,
+  body.print-bill main > *:not(#billPanel),
+  body.print-salary main > *:not(#salaryPanel),
+  .ad-bottom-wrap,
+  button,
+  input,
+  select,
+  textarea,
+  label {
+    display: none !important;
+  }
+
+  body.print-bill #billPanel,
+  body.print-salary #salaryPanel {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 10px !important;
+    background: white !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  body.print-bill #billPanel h2,
+  body.print-salary #salaryPanel #salaryOutput h3 {
+    display: block !important;
+    color: black !important;
+    text-align: center;
+  }
+
+  body.print-bill #billPanel .item {
+    display: block !important;
+    border: 1px solid #ccc;
+    padding: 10px;
+    margin: 8px 0;
+  }
+
+  body.print-bill #billPanel .grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  body.print-bill #billPanel .result,
+  body.print-salary #salaryPanel #salaryOutput {
+    display: block !important;
+    background: white !important;
+    color: black !important;
+    border: 1px solid #999;
+    padding: 15px;
+    margin-top: 15px;
+  }
+
+  body.print-bill #billPanel .result p,
+  body.print-salary #salaryPanel #salaryOutput p {
+    display: block !important;
+    color: black !important;
+  }
+
+  body.print-bill #billPanel .total {
+    color: black !important;
+    font-size: 20px;
+  }
+
+  body.print-salary #salaryPanel #salaryOutput strong {
+    color: black !important;
+  }
+
+  body.print-bill .panel,
+  body.print-salary .panel {
+    page-break-inside: avoid;
+  }
 }
 </style>
 </head>
