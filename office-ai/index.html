@@ -951,7 +951,8 @@ $("copyOffice").addEventListener("click",async()=>{
 });
 
 
-// QR MAKER - PAYTM, GOOGLE PAY, PHONEPE UPI
+
+ // QR MAKER - UPI COMPATIBLE
 
 let qrReady = false;
 
@@ -976,7 +977,7 @@ $("qrType").addEventListener("change",()=>{
 $("generateQR").addEventListener("click",()=>{
 
  if(typeof QRCode === "undefined"){
-  showError("QR library load nahi hui. Internet check karein.");
+  showError("QR library load nahi hui.");
   return;
  }
 
@@ -989,21 +990,20 @@ $("generateQR").addEventListener("click",()=>{
   const amount = $("upiAmount").value.trim();
 
   if(!/^[^@\s]+@[^@\s]+$/.test(id) || !payee){
-   showError("Valid UPI ID aur Payee Name enter karein.");
+   showError("Valid UPI ID aur Shop Name enter karein.");
    return;
   }
 
   const params = new URLSearchParams();
-
   params.set("pa",id);
   params.set("pn",payee);
   params.set("cu","INR");
 
-  if(amount !== ""){
+  if(amount){
    const num = Number(amount);
 
    if(!Number.isFinite(num) || num <= 0){
-    showError("Valid payment amount enter karein.");
+    showError("Valid amount enter karein.");
     return;
    }
 
@@ -1017,32 +1017,43 @@ $("generateQR").addEventListener("click",()=>{
   data = $("qrText").value.trim();
 
   if(!data){
-   showError("Text ya website link enter karein.");
+   showError("Text ya link enter karein.");
    return;
   }
  }
 
- $("qrOutput").replaceChildren();
+ const output = $("qrOutput");
+ output.replaceChildren();
+
  qrReady = false;
  $("downloadQR").disabled = true;
 
+ const wrapper = document.createElement("div");
+ wrapper.style.cssText =
+  "display:inline-block;padding:32px;background:#fff;";
+
+ const holder = document.createElement("div");
+ wrapper.append(holder);
+ output.append(wrapper);
+
  try{
 
-  new QRCode($("qrOutput"),{
+  new QRCode(holder,{
    text:data,
-   width:300,
-   height:300,
+   width:320,
+   height:320,
    colorDark:"#000000",
    colorLight:"#ffffff",
-   correctLevel:QRCode.CorrectLevel.H
+   correctLevel:QRCode.CorrectLevel.M
   });
 
   qrReady = true;
   $("downloadQR").disabled = false;
 
- }catch(error){
+ }catch(e){
 
-  showError("QR Code generate nahi ho saka.");
+  output.replaceChildren();
+  showError("QR generate nahi hua.");
 
  }
 
@@ -1051,44 +1062,48 @@ $("generateQR").addEventListener("click",()=>{
 $("downloadQR").addEventListener("click",()=>{
 
  if(!qrReady){
-  showError("Pehle QR Code generate karein.");
+  showError("Pehle QR generate karein.");
   return;
  }
 
  try{
 
-  const canvas = $("qrOutput").querySelector("canvas");
-  const img = $("qrOutput").querySelector("img");
+  const source = $("qrOutput").querySelector("canvas");
 
-  let url = "";
-
-  if(canvas){
-   url = canvas.toDataURL("image/png");
-  }else if(img && img.complete && img.naturalWidth){
-   url = img.src;
-  }
-
-  if(!url){
-   showError("QR image ready nahi hai.");
+  if(!source){
+   showError("QR image ready nahi hai. Dobara generate karein.");
    return;
   }
 
-  const link = document.createElement("a");
+  const padding = 40;
+  const canvas = document.createElement("canvas");
 
-  link.href = url;
+  canvas.width = source.width + padding * 2;
+  canvas.height = source.height + padding * 2;
+
+  const ctx = canvas.getContext("2d");
+
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+
+  ctx.drawImage(source,padding,padding);
+
+  const link = document.createElement("a");
+  link.href = canvas.toDataURL("image/png");
   link.download = "RobiDesk-UPI-QR.png";
 
   document.body.append(link);
   link.click();
   link.remove();
 
- }catch(error){
+ }catch(e){
 
   showError("QR download nahi ho saka.");
 
  }
 
 });
+
 
 
 // SALARY SLIP
