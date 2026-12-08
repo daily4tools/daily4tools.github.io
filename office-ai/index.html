@@ -980,24 +980,30 @@ $("generateQR").addEventListener("click",()=>{
  let data="";
 
  if($("qrType").value==="upi"){
-  const id=$("upiId").value.trim();
-  const payee=$("payeeName").value.trim();
+  const id=$("upiId").value.trim().replace(/\s+/g,"");
+  const payee=$("payeeName").value.trim().replace(/\s+/g," ");
   const amount=$("upiAmount").value.trim();
 
-  if(!id||!payee){
-   showError("Enter UPI ID and payee name.");
+  if(!id||!payee||!id.includes("@")){
+   showError("Enter a valid UPI ID (like name@upi) and payee name.");
    return;
   }
 
-  if(amount&&(!Number.isFinite(Number(amount))||Number(amount)<=0)){
-   showError("Enter a valid payment amount.");
-   return;
+  const params=new URLSearchParams();
+  params.set("pa",id);
+  params.set("pn",payee);
+
+  if(amount){
+   const num=Number(amount);
+   if(!Number.isFinite(num)||num<=0){
+    showError("Enter a valid payment amount.");
+    return;
+   }
+   params.set("am",num.toFixed(2));
   }
 
-  data="upi://pay?pa="+encodeURIComponent(id)+"&pn="+encodeURIComponent(payee);
-
-  if(amount)data+="&am="+encodeURIComponent(amount);
-  data+="&cu=INR";
+  params.set("cu","INR");
+  data="upi://pay?"+params.toString();
 
  }else{
   data=$("qrText").value.trim();
@@ -1015,9 +1021,9 @@ $("generateQR").addEventListener("click",()=>{
  try{
   new QRCode($("qrOutput"),{
    text:data,
-   width:220,
-   height:220,
-   correctLevel:QRCode.CorrectLevel.H
+   width:260,
+   height:260,
+   correctLevel:QRCode.CorrectLevel.M
   });
 
   qrReady=true;
@@ -1027,6 +1033,7 @@ $("generateQR").addEventListener("click",()=>{
   showError("Could not generate QR code.");
  }
 });
+
 
 $("downloadQR").addEventListener("click",()=>{
  if(!qrReady){
