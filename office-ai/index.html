@@ -216,97 +216,65 @@ footer{
  .row{flex-direction:column;align-items:stretch}
  .row>*{width:100%}
 }
-@media print {
-
-  @page {
-    size: A4;
-    margin: 12mm;
-  }
-
-  body {
-    background: white !important;
-    color: black !important;
-  }
-
-  body.print-bill header,
-  body.print-salary header,
-  body.print-bill nav,
-  body.print-salary nav,
-  body.print-bill footer,
-  body.print-salary footer,
-  body.print-bill main > *:not(#billPanel),
-  body.print-salary main > *:not(#salaryPanel),
-  .ad-bottom-wrap,
-  button,
-  input,
-  select,
-  textarea,
-  label {
-    display: none !important;
-  }
-
-  body.print-bill #billPanel,
-  body.print-salary #salaryPanel {
-    display: block !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    margin: 0 !important;
-    padding: 10px !important;
-    background: white !important;
-    box-shadow: none !important;
-    border: none !important;
-  }
-
-  body.print-bill #billPanel h2,
-  body.print-salary #salaryPanel #salaryOutput h3 {
-    display: block !important;
-    color: black !important;
-    text-align: center;
-  }
-
-  body.print-bill #billPanel .item {
-    display: block !important;
-    border: 1px solid #ccc;
-    padding: 10px;
-    margin: 8px 0;
-  }
-
-  body.print-bill #billPanel .grid {
-    display: grid !important;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-  }
-
-  body.print-bill #billPanel .result,
-  body.print-salary #salaryPanel #salaryOutput {
-    display: block !important;
-    background: white !important;
-    color: black !important;
-    border: 1px solid #999;
-    padding: 15px;
-    margin-top: 15px;
-  }
-
-  body.print-bill #billPanel .result p,
-  body.print-salary #salaryPanel #salaryOutput p {
-    display: block !important;
-    color: black !important;
-  }
-
-  body.print-bill #billPanel .total {
-    color: black !important;
-    font-size: 20px;
-  }
-
-  body.print-salary #salaryPanel #salaryOutput strong {
-    color: black !important;
-  }
-
-  body.print-bill .panel,
-  body.print-salary .panel {
-    page-break-inside: avoid;
-  }
+@media print{
+ @page{
+  size:A4;
+  margin:12mm;
+ }
+ body{
+  background:white!important;
+  color:#000!important;
+ }
+ header,nav,footer,.ad-bottom-wrap,.panel{
+  display:none!important;
+ }
+ main{
+  margin:0!important;
+  padding:0!important;
+  max-width:100%!important;
+  width:100%!important;
+ }
+ #printArea{
+  display:block!important;
+  width:100%!important;
+ }
+ .print-sheet{
+  font-family:Arial,sans-serif;
+  color:#000;
+  width:100%;
+ }
+ .print-sheet h2,
+ .print-sheet h3{
+  margin:0 0 12px;
+  text-align:center;
+  color:#000;
+ }
+ .print-meta{
+  margin-bottom:14px;
+  padding-bottom:10px;
+  border-bottom:1px solid rgba(0,0,0,0.18);
+ }
+ .print-table{
+  width:100%;
+  border-collapse:collapse;
+  margin:12px 0 16px;
+ }
+ .print-table th,.print-table td{
+  border-bottom:1px solid rgba(0,0,0,0.14);
+  padding:10px 8px;
+  text-align:left;
+ }
+ .print-table th{
+  font-weight:700;
+  background:white!important;
+ }
+ .print-summary p{
+  margin:6px 0;
+  padding-bottom:6px;
+  border-bottom:1px solid rgba(0,0,0,0.08);
+ }
 }
+
 </style>
 </head>
 
