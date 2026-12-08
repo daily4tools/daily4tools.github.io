@@ -989,9 +989,7 @@ $("generateQR").addEventListener("click",()=>{
    return;
   }
 
-  const params=new URLSearchParams();
-  params.set("pa",id);
-  params.set("pn",payee);
+  data="upi://pay?pa="+encodeURIComponent(id)+"&pn="+encodeURIComponent(payee);
 
   if(amount){
    const num=Number(amount);
@@ -999,11 +997,8 @@ $("generateQR").addEventListener("click",()=>{
     showError("Enter a valid payment amount.");
     return;
    }
-   params.set("am",num.toFixed(2));
+   data+="&am="+encodeURIComponent(num.toFixed(2));
   }
-
-  params.set("cu","INR");
-  data="upi://pay?"+params.toString();
 
  }else{
   data=$("qrText").value.trim();
@@ -1021,8 +1016,8 @@ $("generateQR").addEventListener("click",()=>{
  try{
   new QRCode($("qrOutput"),{
    text:data,
-   width:260,
-   height:260,
+   width:256,
+   height:256,
    correctLevel:QRCode.CorrectLevel.M
   });
 
@@ -1033,6 +1028,7 @@ $("generateQR").addEventListener("click",()=>{
   showError("Could not generate QR code.");
  }
 });
+
 
 
 $("downloadQR").addEventListener("click",()=>{
