@@ -1,212 +1,845 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>All-in-One Smart Calculators</title>
-  <meta name="google-site-verification" content="hArWwY4VRQ62gOjhZLwZm2ZH_3DzkueUx1_Z41qoHgk" /> 
+  <meta name="theme-color" content="#102d45">
+
+  <title>Smart 4-in-1 Tools - Daily Smart Tools</title>
+
+  <!-- Google Site Verification - PRESERVED -->
+  <meta name="google-site-verification" content="hArWwY4VRQ62gOjhZLwZm2ZH_3DzkueUx1_Z41qoHgk" />
+
+  <!-- Website Favicon - PRESERVED -->
   <link rel="icon" type="image/png" href="1796319207542.png">
 
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      background-color: #12121e;
-      color: #ffffff;
-      margin: 0;
-      padding: 130px 20px 20px 20px;
-      
+    * {
+      box-sizing: border-box;
+    }
 
-      text-align: center;
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f3f6fb;
+      color: #172b4d;
+      margin: 0;
+      padding: 0;
     }
-    h1 {
-      color: #00e676;
-      font-size: 24px;
-      margin-bottom: 15px;
+
+    /* HEADER */
+    .header {
+      background: #102d45;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: white;
     }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand img {
+      width: 43px;
+      height: 43px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #45d6c3;
+    }
+
+    .brand h2 {
+      font-size: 18px;
+      margin: 0;
+      font-weight: 700;
+    }
+
+    .brand p {
+      margin: 4px 0 0;
+      font-size: 11px;
+      color: #b9d6e8;
+    }
+
+    .header-badge {
+      background: rgba(255,255,255,0.12);
+      color: #65e5d1;
+      padding: 7px 11px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+    /* MAIN CONTAINER */
+    .container {
+      max-width: 850px;
+      margin: auto;
+      padding: 18px 15px 35px;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      background: linear-gradient(125deg, #087c92, #15b9a5);
+      padding: 27px 21px;
+      border-radius: 19px;
+      color: white;
+      margin-bottom: 23px;
+      box-shadow: 0 7px 20px rgba(0,120,140,0.18);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero h1 {
+      font-size: 25px;
+      margin: 0 0 10px;
+      line-height: 1.3;
+    }
+
+    .hero p {
+      font-size: 13px;
+      line-height: 1.6;
+      margin: 0;
+      color: #e5ffff;
+      max-width: 280px;
+    }
+
+    .hero-icon {
+      position: absolute;
+      right: 20px;
+      top: 25px;
+      font-size: 58px;
+      opacity: 0.85;
+    }
+
+    .hero-label {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      padding: 6px 11px;
+      border-radius: 20px;
+      font-size: 10px;
+      margin-bottom: 12px;
+      letter-spacing: 0.5px;
+    }
+
+    /* SECTION HEADING */
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 22px 2px 13px;
+    }
+
+    .section-heading h3 {
+      margin: 0;
+      font-size: 17px;
+      color: #19344f;
+    }
+
+    .section-heading span {
+      font-size: 11px;
+      color: #718096;
+    }
+
+    /* TOOL GRID */
     .menu {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      max-width: 400px;
-      margin: 0 auto 20px auto;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 13px;
+      margin-bottom: 23px;
     }
+
     .menu button {
-      background-color: #252538;
-      color: white;
-      border: 2px solid #3f3f5e;
-      padding: 12px;
-      font-size: 15px;
-      font-weight: bold;
-      border-radius: 10px;
+      background: white;
+      border: 1px solid #e4eaf2;
+      border-radius: 15px;
+      min-height: 128px;
+      padding: 15px 10px;
       cursor: pointer;
+      text-align: left;
+      color: #18334e;
+      box-shadow: 0 3px 12px rgba(25,50,80,0.05);
+      transition: 0.2s;
+      position: relative;
     }
+
+    .menu button:active {
+      transform: scale(0.97);
+    }
+
     .menu button.active {
-      background-color: #00e676;
-      color: #12121e;
-      border-color: #00e676;
+      border: 2px solid #12bba5;
+      background: #edfffc;
+      box-shadow: 0 4px 14px rgba(18,187,165,0.12);
     }
+
+    .tool-icon {
+      width: 42px;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 23px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+
+    .icon-age {
+      background: #e8efff;
+    }
+
+    .icon-bmi {
+      background: #ffe9ed;
+    }
+
+    .icon-emi {
+      background: #fff1db;
+    }
+
+    .icon-weight {
+      background: #e5f8f2;
+    }
+
+    .menu button strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 5px;
+    }
+
+    .menu button small {
+      display: block;
+      color: #8290a3;
+      font-size: 11px;
+    }
+
+    .menu button .arrow {
+      position: absolute;
+      right: 12px;
+      bottom: 13px;
+      font-size: 16px;
+      color: #12aa9b;
+    }
+
+    /* CALCULATOR BOX */
     .tool-box {
       display: none;
-      background-color: #1e1e30;
-      padding: 20px;
-      border-radius: 15px;
-      max-width: 360px;
-      margin: auto;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+      background: white;
+      padding: 21px 18px;
+      border-radius: 17px;
+      border: 1px solid #e6edf4;
+      box-shadow: 0 5px 20px rgba(25,50,80,0.06);
+      margin-bottom: 22px;
+      animation: fadeIn 0.25s ease;
     }
+
     .tool-box.show {
       display: block;
     }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(7px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .tool-title {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-bottom: 19px;
+    }
+
+    .tool-title .title-icon {
+      width: 43px;
+      height: 43px;
+      background: #e6faf6;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 23px;
+    }
+
+    .tool-title h2 {
+      font-size: 18px;
+      margin: 0;
+      color: #173650;
+    }
+
+    .tool-title p {
+      font-size: 11px;
+      color: #8290a3;
+      margin: 4px 0 0;
+    }
+
+    .field-label {
+      display: block;
+      text-align: left;
+      font-size: 13px;
+      font-weight: bold;
+      color: #41546a;
+      margin: 13px 0 7px;
+    }
+
     input {
-      width: 85%;
-      padding: 12px;
-      margin: 8px 0;
-      font-size: 16px;
-      border-radius: 8px;
-      border: none;
-      text-align: center;
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #dce5ee;
+      background: #f9fbfd;
+      border-radius: 10px;
+      font-size: 15px;
+      outline: none;
+      color: #19344f;
+      transition: 0.2s;
     }
+
+    input:focus {
+      border-color: #13b9a5;
+      background: white;
+      box-shadow: 0 0 0 3px rgba(19,185,165,0.10);
+    }
+
     .calc-btn {
-      background-color: #ff9800;
-      color: #12121e;
+      width: 100%;
+      background: linear-gradient(110deg, #087f91, #12bca4);
+      color: white;
+      font-size: 15px;
       font-weight: bold;
-      padding: 12px 25px;
-      font-size: 17px;
       border: none;
-      border-radius: 8px;
-      margin-top: 10px;
+      padding: 14px;
+      border-radius: 10px;
+      margin-top: 19px;
       cursor: pointer;
-      width: 90%;
+      box-shadow: 0 4px 12px rgba(10,160,150,0.18);
     }
+
+    .calc-btn:active {
+      transform: scale(0.98);
+    }
+
     .result {
-      margin-top: 18px;
-      font-size: 19px;
+      display: none;
+      margin-top: 17px;
+      background: #eafff9;
+      border: 1px solid #c8f0e7;
+      color: #087d70;
+      padding: 15px;
+      border-radius: 11px;
+      font-size: 15px;
       font-weight: bold;
-      color: #ffd700;
-      background-color: #2a2a42;
-      padding: 12px;
-      border-radius: 8px;
+      line-height: 1.6;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+
+    .result.show {
+      display: block;
+    }
+
+    .result small {
+      display: block;
+      font-weight: normal;
+      font-size: 11px;
+      margin-top: 5px;
+    }
+
+    /* FEEDBACK */
+    .feedback {
+      background: white;
+      border: 1px solid #e4eaf2;
+      border-radius: 17px;
+      padding: 21px 17px;
+      margin-top: 24px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(25,50,80,0.05);
+    }
+
+    .feedback-icon {
+      font-size: 29px;
+      margin-bottom: 8px;
+    }
+
+    .feedback h3 {
+      color: #173650;
+      font-size: 18px;
+      margin: 0 0 9px;
+    }
+
+    .feedback p {
+      color: #78889b;
+      font-size: 12px;
+      line-height: 1.6;
+      margin-bottom: 17px;
+    }
+
+    .feedback a {
+      display: inline-block;
+      background: #10b99f;
+      color: white;
+      font-weight: bold;
+      text-decoration: none;
+      padding: 12px 23px;
+      border-radius: 9px;
+      font-size: 13px;
+    }
+
+    /* FOOTER */
+    .footer {
+      text-align: center;
+      color: #8996a6;
+      font-size: 11px;
+      padding: 22px 10px 8px;
+      line-height: 1.8;
+    }
+
+    .footer strong {
+      color: #147f87;
+    }
+
+    /* MOBILE */
+    @media (max-width: 360px) {
+      .hero h1 {
+        font-size: 21px;
+      }
+
+      .hero-icon {
+        font-size: 43px;
+        right: 12px;
+      }
+
+      .menu {
+        gap: 9px;
+      }
+
+      .menu button {
+        padding: 12px 9px;
+      }
+    }
+
+    @media (min-width: 600px) {
+      .container {
+        padding-top: 28px;
+      }
+
+      .hero {
+        padding: 36px;
+      }
+
+      .hero h1 {
+        font-size: 31px;
+      }
+
+      .menu {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
     }
   </style>
 </head>
+
 <body>
-<img src="office-ai/1796319207542.png" alt="Logo" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover; vertical-align: middle; margin-right: 10px; border: 1.5px solid #00e676;">
-  
-  <h1>Smart 4-in-1 Tools</h1>
 
-  <!-- 4 Tools Ke Buttons -->
-  <div class="menu">
-    <button class="tab-btn active" onclick="openTool('ageTool', this)">Age Calculator</button>
-    <button class="tab-btn" onclick="openTool('bmiTool', this)">BMI & Fitness</button>
-    <button class="tab-btn" onclick="openTool('emiTool', this)">EMI Calculator</button>
-    <button class="tab-btn" onclick="openTool('weightTool', this)">Pound to KG</button>
-  </div>
+  <!-- HEADER -->
+  <header class="header">
+    <div class="brand">
+      <img src="office-ai/1796319207542.png" alt="Smart Tools Logo">
+      <div>
+        <h2>Smart 4-in-1 Tools</h2>
+        <p>Your Everyday Smart Calculator</p>
+      </div>
+    </div>
 
-  <!-- 1. Age Calculator -->
-  <div id="ageTool" class="tool-box show">
-    <h2>Age Calculator</h2>
-    <p>Apni Janam Tarikh (DOB) Chunen:</p>
-    <input type="date" id="dob">
-    <button class="calc-btn" onclick="calcAge()">Umar Nikalen</button>
-    <div id="ageRes" class="result">Result yahan dikhega</div>
-  </div>
+    <div class="header-badge">FREE TOOLS</div>
+  </header>
 
-  <!-- 2. BMI & Fitness Calculator -->
-  <div id="bmiTool" class="tool-box">
-    <h2>BMI & Fitness</h2>
-    <input type="number" id="weightKg" placeholder="Vajan (KG mein, jaise 65)">
-    <input type="number" id="heightCm" placeholder="Lambai (CM mein, jaise 170)">
-    <button class="calc-btn" onclick="calcBMI()">BMI Check Karen</button>
-    <div id="bmiRes" class="result">Result yahan dikhega</div>
-  </div>
+  <main class="container">
 
-  <!-- 3. EMI Calculator -->
-  <div id="emiTool" class="tool-box">
-    <h2>Loan EMI Calculator</h2>
-    <input type="number" id="loanAmt" placeholder="Loan Rashi (Rs, jaise 100000)">
-    <input type="number" id="loanRate" placeholder="Byaj Dar % (jaise 10)">
-    <input type="number" id="loanMonths" placeholder="Mahine (Months, jaise 12)">
-    <button class="calc-btn" onclick="calcEMI()">EMI Nikalen</button>
-    <div id="emiRes" class="result">Result yahan dikhega</div>
-  </div>
+    <!-- HERO -->
+    <section class="hero">
+      <span class="hero-label">WELCOME TO SMART TOOLS</span>
+      <h1>Smart Tools,<br>Simple Solutions!</h1>
+      <p>Calculate, convert and manage your everyday tasks with our easy-to-use online tools.</p>
+      <div class="hero-icon">📱</div>
+    </section>
 
-  <!-- 4. Weight Converter -->
-  <div id="weightTool" class="tool-box">
-    <h2>Pound to KG</h2>
-    <input type="number" id="poundVal" placeholder="Pound likhen (jaise 470)">
-    <button class="calc-btn" onclick="calcWeight()">KG Mein Badlen</button>
-    <div id="weightRes" class="result">Result yahan dikhega</div>
-  </div>
-<!-- Feedback Section -->
-<div style="background-color: #1a1a2e; padding: 20px; border-radius: 15px; max-width: 360px; margin: 25px auto 10px auto; box-shadow: 0 4px 15px rgba(0,0,0,0.4);">
-  <h3 style="color: #00e676; margin-top: 0; font-size: 18px;">💬 Feedback & Suggestions</h3>
-  <p style="font-size: 14px; color: #cccccc; margin-bottom: 15px;">Koi naya tool chahiye ya koi sujhav dena hai? Niche click karke batayen:</p>
-  <a href="https://forms.gle/NGXeLhKziHPdvCAYA" target="_blank" style="display: inline-block; background-color: #00e676; color: #12121e; font-weight: bold; text-decoration: none; padding: 12px 25px; border-radius: 8px; font-size: 15px;">
-    Send Feedback / Comment
-  </a>
-</div>
+    <!-- TOOLS MENU -->
+    <div class="section-heading">
+      <h3>Explore Our Tools</h3>
+      <span>4 Tools Available</span>
+    </div>
+
+    <div class="menu">
+
+      <button class="tab-btn active" onclick="openTool('ageTool', this)">
+        <div class="tool-icon icon-age">🗓️</div>
+        <strong>Age Calculator</strong>
+        <small>Calculate your age</small>
+        <span class="arrow">→</span>
+      </button>
+
+      <button class="tab-btn" onclick="openTool('bmiTool', this)">
+        <div class="tool-icon icon-bmi">❤️</div>
+        <strong>BMI & Fitness</strong>
+        <small>Calculate your BMI</small>
+        <span class="arrow">→</span>
+      </button>
+
+      <button class="tab-btn" onclick="openTool('emiTool', this)">
+        <div class="tool-icon icon-emi">💰</div>
+        <strong>EMI Calculator</strong>
+        <small>Calculate loan EMI</small>
+        <span class="arrow">→</span>
+      </button>
+
+      <button class="tab-btn" onclick="openTool('weightTool', this)">
+        <div class="tool-icon icon-weight">⚖️</div>
+        <strong>Pound to KG</strong>
+        <small>Weight converter</small>
+        <span class="arrow">→</span>
+      </button>
+
+    </div>
+
+    <div class="section-heading">
+      <h3>Calculator Workspace</h3>
+      <span>Easy & Fast</span>
+    </div>
+
+    <!-- 1. AGE CALCULATOR -->
+    <div id="ageTool" class="tool-box show">
+
+      <div class="tool-title">
+        <div class="title-icon">🗓️</div>
+        <div>
+          <h2>Age Calculator</h2>
+          <p>Find your exact age in years and months.</p>
+        </div>
+      </div>
+
+      <label class="field-label" for="dob">Date of Birth</label>
+      <input type="date" id="dob">
+
+      <button class="calc-btn" onclick="calcAge()">
+        Calculate Age →
+      </button>
+
+      <div id="ageRes" class="result">Your result will appear here.</div>
+
+    </div>
+
+    <!-- 2. BMI CALCULATOR -->
+    <div id="bmiTool" class="tool-box">
+
+      <div class="tool-title">
+        <div class="title-icon">❤️</div>
+        <div>
+          <h2>BMI & Fitness</h2>
+          <p>Calculate your Body Mass Index.</p>
+        </div>
+      </div>
+
+      <label class="field-label" for="weightKg">Weight (KG)</label>
+      <input type="number" id="weightKg" placeholder="Enter weight in KG" min="0.1" step="any">
+
+      <label class="field-label" for="heightCm">Height (CM)</label>
+      <input type="number" id="heightCm" placeholder="Enter height in CM" min="1" step="any">
+
+      <button class="calc-btn" onclick="calcBMI()">
+        Calculate BMI →
+      </button>
+
+      <div id="bmiRes" class="result">Your result will appear here.</div>
+
+    </div>
+
+    <!-- 3. EMI CALCULATOR -->
+    <div id="emiTool" class="tool-box">
+
+      <div class="tool-title">
+        <div class="title-icon">💰</div>
+        <div>
+          <h2>Loan EMI Calculator</h2>
+          <p>Estimate your monthly loan payment.</p>
+        </div>
+      </div>
+
+      <label class="field-label" for="loanAmt">Loan Amount (₹)</label>
+      <input type="number" id="loanAmt" placeholder="Enter loan amount" min="0" step="any">
+
+      <label class="field-label" for="loanRate">Annual Interest Rate (%)</label>
+      <input type="number" id="loanRate" placeholder="Enter interest rate" min="0" step="any">
+
+      <label class="field-label" for="loanMonths">Loan Duration (Months)</label>
+      <input type="number" id="loanMonths" placeholder="Enter number of months" min="1" step="1">
+
+      <button class="calc-btn" onclick="calcEMI()">
+        Calculate EMI →
+      </button>
+
+      <div id="emiRes" class="result">Your result will appear here.</div>
+
+    </div>
+
+    <!-- 4. WEIGHT CONVERTER -->
+    <div id="weightTool" class="tool-box">
+
+      <div class="tool-title">
+        <div class="title-icon">⚖️</div>
+        <div>
+          <h2>Pound to KG Converter</h2>
+          <p>Convert pounds into kilograms.</p>
+        </div>
+      </div>
+
+      <label class="field-label" for="poundVal">Weight in Pounds (lb)</label>
+      <input type="number" id="poundVal" placeholder="Enter weight in pounds" min="0" step="any">
+
+      <button class="calc-btn" onclick="calcWeight()">
+        Convert to KG →
+      </button>
+
+      <div id="weightRes" class="result">Your result will appear here.</div>
+
+    </div>
+
+    <!-- FEEDBACK SECTION - ORIGINAL LINK PRESERVED -->
+    <section class="feedback">
+
+      <div class="feedback-icon">💬</div>
+
+      <h3>Feedback & Suggestions</h3>
+
+      <p>
+        Have an idea for a new tool or a suggestion?
+        We would love to hear from you!
+      </p>
+
+      <a href="https://forms.gle/NGXeLhKziHPdvCAYA"
+         target="_blank"
+         rel="noopener noreferrer">
+        Send Feedback / Comment →
+      </a>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <strong>Smart 4-in-1 Tools</strong>
+      <br>
+      Simple Tools for Everyday Use
+      <br>
+      © 2026 Smart 4-in-1 Tools. All Rights Reserved.
+    </footer>
+
+  </main>
 
   <script>
-    // Tab badalne ka function
+
+    // TAB SWITCHING
     function openTool(toolId, btn) {
+
       let boxes = document.querySelectorAll('.tool-box');
-      boxes.forEach(b => b.classList.remove('show'));
-      
-      let btns = document.querySelectorAll('.tab-btn');
-      btns.forEach(b => b.classList.remove('active'));
-      
+
+      boxes.forEach(function(box) {
+        box.classList.remove('show');
+      });
+
+      let buttons = document.querySelectorAll('.tab-btn');
+
+      buttons.forEach(function(button) {
+        button.classList.remove('active');
+      });
+
       document.getElementById(toolId).classList.add('show');
+
       btn.classList.add('active');
+
     }
 
-    // 1. Age Hisab
+
+    // SHOW RESULT
+    function showResult(id, message) {
+
+      const result = document.getElementById(id);
+
+      result.innerHTML = message;
+      result.classList.add('show');
+
+    }
+
+
+    // INPUT VALIDATION
+    function validNumber(value) {
+      return Number.isFinite(value) && value > 0;
+    }
+
+
+    // 1. AGE CALCULATOR
     function calcAge() {
+
       let dobVal = document.getElementById('dob').value;
-      if (!dobVal) return;
-      let dob = new Date(dobVal);
+
+      if (!dobVal) {
+        showResult('ageRes', 'Please select your date of birth.');
+        return;
+      }
+
+      let dob = new Date(dobVal + 'T00:00:00');
       let today = new Date();
+
+      today.setHours(0, 0, 0, 0);
+
+      if (isNaN(dob.getTime()) || dob > today) {
+        showResult('ageRes', 'Please enter a valid date of birth.');
+        return;
+      }
+
       let years = today.getFullYear() - dob.getFullYear();
       let months = today.getMonth() - dob.getMonth();
-      if (months < 0 || (months === 0 && today.getDate() < dob.getDate())) {
+      let days = today.getDate() - dob.getDate();
+
+      if (days < 0) {
+        months--;
+
+        let previousMonth = new Date(
+          today.getFullYear(),
+          today.getMonth(),
+          0
+        );
+
+        days += previousMonth.getDate();
+      }
+
+      if (months < 0) {
         years--;
         months += 12;
       }
-      document.getElementById('ageRes').innerText = years + " Saal, " + months + " Mahine";
+
+      showResult(
+        'ageRes',
+        'Your Age: ' + years + ' Years, ' +
+        months + ' Months, ' + days + ' Days'
+      );
+
     }
 
-    // 2. BMI Hisab
+
+    // 2. BMI CALCULATOR
     function calcBMI() {
+
       let w = parseFloat(document.getElementById('weightKg').value);
+
       let h = parseFloat(document.getElementById('heightCm').value) / 100;
-      if (!w || !h) return;
+
+      if (!validNumber(w) || !validNumber(h)) {
+        showResult('bmiRes', 'Please enter valid weight and height.');
+        return;
+      }
+
       let bmi = (w / (h * h)).toFixed(1);
-      let status = bmi < 18.5 ? "Underweight" : bmi < 25 ? "Normal (Fit)" : "Overweight";
-      document.getElementById('bmiRes').innerText = "BMI: " + bmi + " (" + status + ")";
+
+      showResult(
+        'bmiRes',
+        'Your BMI: ' + bmi +
+        '<small>BMI is only a screening measure. For people under 18, interpretation requires age- and sex-specific growth charts. Consult a healthcare professional for guidance.</small>'
+      );
+
     }
 
-    // 3. EMI Hisab
+
+    // 3. EMI CALCULATOR
     function calcEMI() {
+
       let p = parseFloat(document.getElementById('loanAmt').value);
-      let r = parseFloat(document.getElementById('loanRate').value) / 12 / 100;
-      let n = parseFloat(document.getElementById('loanMonths').value);
-      if (!p || !r || !n) return;
-      let emi = (p * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
-      document.getElementById('emiRes').innerText = "Har Mahine EMI: Rs " + emi.toFixed(0);
+
+      let annualRate = parseFloat(document.getElementById('loanRate').value);
+
+      let n = parseInt(document.getElementById('loanMonths').value, 10);
+
+      if (
+        !validNumber(p) ||
+        !Number.isFinite(annualRate) ||
+        annualRate < 0 ||
+        !Number.isInteger(n) ||
+        n <= 0
+      ) {
+        showResult('emiRes', 'Please enter valid loan details.');
+        return;
+      }
+
+      let r = annualRate / 12 / 100;
+
+      let emi;
+
+      if (r === 0) {
+        emi = p / n;
+      } else {
+        emi = (
+          p * r * Math.pow(1 + r, n)
+        ) / (
+          Math.pow(1 + r, n) - 1
+        );
+      }
+
+      let totalPayment = emi * n;
+
+      let totalInterest = totalPayment - p;
+
+      showResult(
+        'emiRes',
+        'Monthly EMI: ₹' + emi.toLocaleString('en-IN', {
+          maximumFractionDigits: 2
+        }) +
+        '<small>Total Payment: ₹' +
+        totalPayment.toLocaleString('en-IN', {
+          maximumFractionDigits: 2
+        }) +
+        '</small>' +
+        '<small>Total Interest: ₹' +
+        totalInterest.toLocaleString('en-IN', {
+          maximumFractionDigits: 2
+        }) +
+        '</small>'
+      );
+
     }
 
-    // 4. Weight Hisab
+
+    // 4. POUND TO KG CONVERTER
     function calcWeight() {
+
       let p = parseFloat(document.getElementById('poundVal').value);
-      if (!p) return;
-      let kg = (p * 0.4536).toFixed(2);
-      document.getElementById('weightRes').innerText = kg + " KG";
+
+      if (!Number.isFinite(p) || p < 0) {
+        showResult('weightRes', 'Please enter a valid weight.');
+        return;
+      }
+
+      let kg = (p * 0.45359237).toFixed(2);
+
+      showResult(
+        'weightRes',
+        p + ' Pounds = ' + kg + ' KG'
+      );
+
     }
+
   </script>
-<script data-cfasync="false" src="https://bauval.org/14/7c89b2cff299d5a3908b47f49d0cfbd1"></script>
+
+
+  <!-- ORIGINAL ADVERTISEMENT SCRIPT - PRESERVED -->
+  <script data-cfasync="false"
+    src="https://bauval.org/14/7c89b2cff299d5a3908b47f49d0cfbd1"></script>
+
+
+  <!-- ORIGINAL GOATCOUNTER TRACKING - PRESERVED -->
   <script data-goatcounter="https://daily4tools.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
+    async src="//gc.zgo.at/count.js"></script>
 
 </body>
 </html>
-
-        
